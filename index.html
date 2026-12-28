@@ -23,14 +23,18 @@ iframe,.wait{position:absolute;inset:0;width:100%;height:100%;border:0;backgroun
 @media(min-width:700px) and (max-width:999px){.d .big{display:none!important}}
 @media(min-width:700px){nav{justify-content:center;gap:32px;padding:12px}.big{display:inline}main{margin-bottom:16px}
 iframe,.wait{width:390px;max-height:844px;left:50%;margin-left:-195px;border-radius:24px}}
+.two{padding-top:0!important}.two .d button{font-size:15px}.n{font-weight:600}#why{border:1px solid #F1FFB6;color:#F1FFB6}
+@media(max-width:699px){.two{justify-content:flex-start}.two .g{flex:1}.two .d button{flex:1;padding:0 2px;font-size:14px}.n{font-size:12px}}
+@media(max-width:374px){.n{display:none}}
 </style></head><body>
 <nav aria-label="Prototype controls">
 <div class="g d" data-k="d"><button data-v="first" aria-pressed="true">A<span class="big"> First design</span></button><button data-v="loud" aria-pressed="false">B<span class="big"> Brand out loud</span></button><button data-v="wheel" aria-pressed="false">C<span class="big"> Kitchen wheel</span></button><button data-v="menu" aria-pressed="false">D<span class="big"> Today's menu</span></button></div>
 <div class="g" data-k="state"><button data-v="guest" aria-pressed="true">New</button><button data-v="sub" aria-pressed="false">Sara</button></div>
 <div class="g" data-k="lang"><button data-v="en" aria-pressed="true" aria-label="English">EN</button><button data-v="ar" aria-pressed="false" lang="ar" aria-label="العربية">ع</button></div>
-</nav><main></main>
+</nav><nav class="two" aria-label="Versions of design A"><span class="big">Versions of A</span>
+<div class="g d" data-k="d"><button data-v="a1" aria-pressed="false">A1<span class="n"> Gentle</span></button><button data-v="a2" aria-pressed="false">A2<span class="n"> Clear</span></button><button data-v="a3" aria-pressed="false">A3<span class="n"> Fresh</span></button><button data-v="a4" aria-pressed="false">A4<span class="n"> Bold</span></button></div><button id="why" hidden>Why?</button></nav><main></main>
 <script>{
-const READY=['first','loud','wheel','menu'], NAMES={first:'First design',loud:'Brand out loud',wheel:'Kitchen wheel',menu:"Today's menu"};
+const READY=['first','loud','wheel','menu','a1','a2','a3','a4'], NAMES={a1:'Gentle',a2:'Clear',a3:'Fresh',a4:'Bold',first:'First design',loud:'Brand out loud',wheel:'Kitchen wheel',menu:"Today's menu"};
 const s={d:'first',state:'guest',lang:'en'}, box=document.querySelector('main'), made={};
 const paint=()=>document.querySelectorAll('.g').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===s[g.dataset.k]))));
 const show=fresh=>{
@@ -38,13 +42,15 @@ const show=fresh=>{
     if(ok)e.title=NAMES[s.d];else{e.className='wait';e.textContent=NAMES[s.d]+' is still being made'}
     box.append(e);made[s.d]={e,ok}}
   const m=made[s.d],q='?state='+s.state+'&lang='+s.lang;
-  if(m.ok&&(fresh||!m.q)){m.e.src=s.d+'/index.html'+q;m.q=q}
+  if(m.ok&&(fresh||!m.q)){m.e.src=s.d[0]==='a'?'a-versions/index.html'+q+'&v='+s.d[1]:s.d+'/index.html'+q;m.q=q}
   for(const k in made)made[k].e.hidden=k!==s.d;
+  document.querySelector('#why').hidden=s.d[0]!=='a';
   paint()};
 document.querySelectorAll('.g').forEach(g=>g.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
   const k=g.dataset.k;s[k]=b.dataset.v;
   if(k!=='d'){for(const n in made)made[n].q=null}
   show(k!=='d')}));
+document.querySelector('#why').onclick=()=>made[s.d].e.contentWindow.postMessage({why:1},'*');
 /* a prototype can change its own language or user */
 addEventListener('message',ev=>{const m=made[s.d];if(!m||!m.ok||ev.source!==m.e.contentWindow||!ev.data||!ev.data.wjbti)return;
   if(['en','ar'].includes(ev.data.lang))s.lang=ev.data.lang;if(['guest','sub'].includes(ev.data.state))s.state=ev.data.state;paint()});
