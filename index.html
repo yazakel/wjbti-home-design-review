@@ -7,52 +7,62 @@
 *{box-sizing:border-box;margin:0;min-width:0}
 html,body{height:100%}
 body{font:600 14px/1.2 Noka,system-ui,sans-serif;background:#1F1245;color:#F1FFB6;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
-nav{display:flex;gap:8px;padding:4px 8px;align-items:center;justify-content:space-between;flex:none}
-.g{display:flex}
-button{font:inherit;min-height:44px;min-width:44px;padding:0 12px;border:0;background:none;color:#DDD4F0;cursor:pointer;border-radius:6px;white-space:nowrap}
-.d button{font-weight:900;font-size:18px}
+button{font:inherit;min-height:44px;min-width:44px;padding:0 10px;border:0;background:none;color:#DDD4F0;cursor:pointer;border-radius:8px;white-space:nowrap}
 button[aria-pressed=true]{background:#F1FFB6;color:#1F1245}
 button:focus-visible{outline:3px solid #FF552C;outline-offset:-3px}
+nav{flex:none;padding:4px}
+.d{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.d button{background:#312065;color:#F1FFB6;padding:4px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.d button[aria-pressed=true]{background:#F1FFB6;color:#1F1245}
+.d b{font-size:17px;font-weight:900}.d span{font-size:12px}
+.o{display:flex;justify-content:space-between;gap:4px;margin-top:4px}.o .g{display:flex}
+#full{background:#FF552C;color:#1F1245;display:flex;align-items:center;gap:8px;padding:0 14px}
+svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#bar{flex:none;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:44px}
+#back{display:flex;align-items:center;gap:6px;justify-self:start;color:#F1FFB6;font-size:16px;padding:0 14px 0 10px}
 main{flex:1;position:relative;min-height:0}
-iframe,.wait{position:absolute;inset:0;width:100%;height:100%;border:0;background:#312065}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#312065}
 [hidden]{display:none!important}
-.wait{display:grid;place-content:center;text-align:center;padding:32px;font-size:18px}
-.big{display:none}
-@media(max-width:420px){nav{gap:4px;padding:4px}button{padding:0 7px;min-width:42px}.d button{padding:0}}
-@media(max-width:374px){button{min-width:36px;padding:0 5px}}
-@media(min-width:700px) and (max-width:999px){.d .big{display:none!important}}
-@media(min-width:700px){nav{justify-content:center;gap:32px;padding:12px}.big{display:inline}main{margin-bottom:16px}
-iframe,.wait{width:390px;max-height:844px;left:50%;margin-left:-195px;border-radius:24px}}
-.two{padding-top:0!important}.two .d button{font-size:15px}.n{font-weight:600}#why{border:1px solid #F1FFB6;color:#F1FFB6}
-@media(max-width:699px){.two{justify-content:flex-start}.two .g{flex:1}.two .d button{flex:1;padding:0 2px;font-size:14px}.n{font-size:12px}}
-@media(max-width:374px){.n{display:none}}
+@media(max-width:374px){.d span{font-size:11px}.o button{padding:0 7px}#full{padding:0 10px}}
+@media(min-width:700px){#bar{width:410px;margin:0 auto}nav{padding:12px;display:flex;flex-direction:column;align-items:center;gap:8px}.d{width:100%;max-width:1040px}.o{gap:24px;margin:0}main{margin-bottom:16px}
+iframe{width:390px;max-height:844px;left:50%;margin-left:-195px;border-radius:24px}
+.is main{margin-bottom:0}.is iframe{height:844px;max-height:none;transform:scale(var(--z,1));transform-origin:top center}}
+@media(min-width:1000px){.d{grid-template-columns:repeat(8,1fr)}}
 </style></head><body>
 <nav aria-label="Prototype controls">
-<div class="g d" data-k="d"><button data-v="first" aria-pressed="true">A<span class="big"> First design</span></button><button data-v="loud" aria-pressed="false">B<span class="big"> Brand out loud</span></button><button data-v="wheel" aria-pressed="false">C<span class="big"> Kitchen wheel</span></button><button data-v="menu" aria-pressed="false">D<span class="big"> Today's menu</span></button></div>
-<div class="g" data-k="state"><button data-v="guest" aria-pressed="true">New</button><button data-v="sub" aria-pressed="false">Sara</button></div>
+<div class="g d" data-k="d"><button data-v="first" aria-pressed="false"><b>A</b><span>First design</span></button><button data-v="a1" aria-pressed="false"><b>A1</b><span>Gentle</span></button><button data-v="a2" aria-pressed="false"><b>A2</b><span>Clear</span></button><button data-v="a3" aria-pressed="false"><b>A3</b><span>Fresh</span></button><button data-v="a4" aria-pressed="false"><b>A4</b><span>Bold</span></button><button data-v="loud" aria-pressed="false"><b>B</b><span>Brand out loud</span></button><button data-v="wheel" aria-pressed="false"><b>C</b><span>Kitchen wheel</span></button><button data-v="menu" aria-pressed="false"><b>D</b><span>Today's menu</span></button></div>
+<div class="o"><div class="g" data-k="state"><button data-v="guest" aria-pressed="true">New</button><button data-v="sub" aria-pressed="false">Sara</button></div>
 <div class="g" data-k="lang"><button data-v="en" aria-pressed="true" aria-label="English">EN</button><button data-v="ar" aria-pressed="false" lang="ar" aria-label="العربية">ع</button></div>
-</nav><nav class="two" aria-label="Versions of design A"><span class="big">Versions of A</span>
-<div class="g d" data-k="d"><button data-v="a1" aria-pressed="false">A1<span class="n"> Gentle</span></button><button data-v="a2" aria-pressed="false">A2<span class="n"> Clear</span></button><button data-v="a3" aria-pressed="false">A3<span class="n"> Fresh</span></button><button data-v="a4" aria-pressed="false">A4<span class="n"> Bold</span></button></div><button id="why" hidden>Why?</button></nav><main></main>
+<button id="full"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Full screen</button></div>
+</nav><div id="bar" hidden><button id="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button><span id="name"></span></div><main></main>
 <script>{
-const READY=['first','loud','wheel','menu','a1','a2','a3','a4'], NAMES={a1:'Gentle',a2:'Clear',a3:'Fresh',a4:'Bold',first:'First design',loud:'Brand out loud',wheel:'Kitchen wheel',menu:"Today's menu"};
-const s={d:'first',state:'guest',lang:'en'}, box=document.querySelector('main'), made={};
+const NAMES={first:'A First design',a1:'A1 Gentle',a2:'A2 Clear',a3:'A3 Fresh',a4:'A4 Bold',loud:'B Brand out loud',wheel:'C Kitchen wheel',menu:"D Today's menu"};
+const s={d:'first',state:'guest',lang:'en'}, $=q=>document.querySelector(q), box=$('main'), root=document.documentElement, made={};
 const paint=()=>document.querySelectorAll('.g').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===s[g.dataset.k]))));
 const show=fresh=>{
-  if(!made[s.d]){const ok=READY.includes(s.d),e=document.createElement(ok?'iframe':'div');
-    if(ok)e.title=NAMES[s.d];else{e.className='wait';e.textContent=NAMES[s.d]+' is still being made'}
-    box.append(e);made[s.d]={e,ok}}
+  if(!made[s.d]){const e=document.createElement('iframe');e.title=NAMES[s.d];e.allow='fullscreen';box.append(e);made[s.d]={e}}
   const m=made[s.d],q='?state='+s.state+'&lang='+s.lang;
-  if(m.ok&&(fresh||!m.q)){m.e.src=s.d[0]==='a'?'a-versions/index.html'+q+'&v='+s.d[1]:s.d+'/index.html'+q;m.q=q}
+  if(fresh||!m.q){m.e.src=/^a\d/.test(s.d)?'a-versions/index.html'+q+'&v='+s.d[1]:s.d+'/index.html'+q;m.q=q}
   for(const k in made)made[k].e.hidden=k!==s.d;
-  document.querySelector('#why').hidden=s.d[0]!=='a';
-  paint()};
+  $('#name').textContent=NAMES[s.d];paint()};
 document.querySelectorAll('.g').forEach(g=>g.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
   const k=g.dataset.k;s[k]=b.dataset.v;
   if(k!=='d'){for(const n in made)made[n].q=null}
   show(k!=='d')}));
-document.querySelector('#why').onclick=()=>made[s.d].e.contentWindow.postMessage({why:1},'*');
+/* full screen: hides the controls everywhere, and also the browser bars where the browser allows it */
+let on=false;
+const fit=()=>root.style.setProperty('--z',Math.min((innerHeight-56)/844,innerWidth/390));
+const set=v=>{if(v===on)return;on=v;document.body.classList.toggle('is',v);$('nav').hidden=v;$('#bar').hidden=!v;fit();$(v?'#back':'#full').focus({preventScroll:true})};
+const leave=()=>{if(!on)return;set(false);if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});if(history.state&&history.state.full)history.back()};
+$('#full').onclick=()=>{set(true);history.pushState({full:1},'');if(root.requestFullscreen)root.requestFullscreen().catch(()=>{})};
+$('#back').onclick=leave;
+addEventListener('popstate',()=>{if(!(history.state&&history.state.full))leave()});
+addEventListener('keydown',e=>{if(e.key==='Escape')leave()});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)leave()});
+addEventListener('resize',fit);
 /* a prototype can change its own language or user */
-addEventListener('message',ev=>{const m=made[s.d];if(!m||!m.ok||ev.source!==m.e.contentWindow||!ev.data||!ev.data.wjbti)return;
+addEventListener('message',ev=>{const m=made[s.d];if(!m||ev.source!==m.e.contentWindow||!ev.data||!ev.data.wjbti)return;
   if(['en','ar'].includes(ev.data.lang))s.lang=ev.data.lang;if(['guest','sub'].includes(ev.data.state))s.state=ev.data.state;paint()});
+if(history.state&&history.state.full)history.replaceState(null,'');
 show(true);
 }</script></body></html>
