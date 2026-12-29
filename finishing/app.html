@@ -72,23 +72,22 @@ svg{display:block;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stro
 .plan{display:flex;align-items:center;gap:12px;width:100%;margin-top:20px}.plan .f{display:grid;place-items:center;flex:none;width:60px;height:60px;border-radius:var(--r2);background:var(--tile)}.plan .f svg{width:40px;height:40px;stroke-width:1.500}.plan>span:last-child{flex:1}.plan small{display:block}.plan .l{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px}.chip{font-size:var(--t4);line-height:1.45;font-weight:600;color:#005130;background:#E4F1EA;border-radius:8px;padding:2px 8px}
 .sh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}.sh small{display:flex;align-items:center;gap:6px}.sh .lg{width:20px;border-radius:5px;border:0}
 .ml{flex:0 0 min(264px,72%)}.ml .pic{width:100%;aspect-ratio:3/2;border-radius:20px;margin-bottom:12px}.ml small{display:block}
-/* the date boxes */
-.dh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px}
-.days{--dw:clamp(48px,calc((100vw - 128px)/5),64px);gap:8px;margin-top:8px;padding-block:4px;scroll-snap-type:x proximity}
-.day,.off{flex:0 0 var(--dw);display:flex;flex-direction:column;align-items:center;text-align:center;scroll-snap-align:start}
-.day{padding:7px 3px 3px;border:1px solid transparent;border-radius:var(--r2);background:var(--lilac);color:var(--vd)}
-.day>span,.off>span{font-size:var(--t4);line-height:1.3;color:var(--mute);white-space:nowrap}
-.day>b,.off>b{font-size:var(--t2);line-height:1.35}
-.day>i{display:grid;place-items:center;width:100%;aspect-ratio:1;margin-top:4px;border-radius:var(--r3);overflow:hidden}.day>i img{width:100%;height:100%;object-fit:contain}
-.day.open{background:#fff;border:1px dashed #7866AE}.day.open>i{color:var(--v)}.day svg{width:24px;height:24px}
-.day.fix{background:none}.day.fix>i{border:1px solid var(--line)}.day.past{color:var(--mute)}.day.past>i{opacity:.55}.day.now>span{color:var(--v);font-weight:600}.day.rest{background:#ECEEF1;color:var(--mute)}
-.day[aria-pressed=true]{background:var(--v);border:1px solid var(--v);color:#fff}.day[aria-pressed=true]>span{color:#DDD4F0}.day[aria-pressed=true]:is(.open,.rest)>i{background:#ffffff24;color:var(--lime)}.day[aria-pressed=true]>i{opacity:1;border:0}
-.off{position:relative;flex-basis:28px;padding-top:8px;color:var(--mute)}.off>b{font-weight:500}
-.mon{margin-top:8px}.mon>b{display:block;margin-bottom:8px}.grid{display:grid;grid-template-columns:repeat(6,1fr) minmax(24px,auto);gap:6px}.grid .day>span,.grid .off>span{display:none}.grid .day{padding-top:3px;max-width:72px;width:100%;justify-self:center}.grid .day>i{margin-top:2px}.grid .off{padding-top:4px}.grid .now>b{position:relative}.grid .now>b::after{content:"";position:absolute;top:4px;inset-inline-end:-9px;width:6px;height:6px;border-radius:50%;background:var(--carrot)}.grid .w{font-size:var(--t4);line-height:1.45;color:var(--mute);text-align:center;white-space:nowrap}
-.pn{margin-top:20px}.pn>header{margin-bottom:16px}.pn>header>div{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}.pn>header p{display:flex;gap:8px;margin-top:-4px}.pn svg.lk{width:20px;height:20px;margin-top:1px}.tx.s{color:var(--v)}
+/* the date boxes: the app's own white boxes and colours, with the restaurant's logo added */
+.dh{padding-top:20px}.dl{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;min-height:44px}
+.days{--dw:clamp(48px,calc((100vw - 80px)/5),68px);gap:8px;margin-top:4px;padding-block:4px;scroll-snap-type:x proximity}
+.day,.off{display:flex;flex-direction:column;align-items:center;text-align:center;border:1px solid var(--line);border-radius:var(--r3);background:#fff;color:var(--ink)}
+.days>*{flex:0 0 var(--dw);height:108px;padding:9px 0 0;scroll-snap-align:start}
+.day>span,.off>span{font-size:var(--t4);line-height:18px;color:var(--mute);white-space:nowrap}
+.day>b,.off>b{font-size:var(--t2);line-height:24px}
+.day>i{display:grid;place-items:center;width:40px;height:40px;margin-top:6px;border-radius:50%;overflow:hidden;color:var(--v)}.day>i img{width:100%;height:100%;object-fit:contain}.day>i.k{border:1px solid var(--line)}.day>i.k img{width:78%;height:78%}.day svg{width:20px;height:20px}
+.day.open>i{background:var(--lilac)}.dash .day.open:not([aria-pressed=true]){border:1.5px dashed #7866AE}.day.past{color:var(--mute)}.day.past>i{opacity:.5}
+.day.rest{background:#FBE9E1;border-color:#F3D3C5}.day.rest>i{color:#A33A17}
+.off{position:relative;background:#FDF1F2;border-color:#F6E1E4;color:var(--mute)}.off>b{font-weight:500}
+.day[aria-pressed=true]{background:var(--v);border-color:var(--v);color:#fff}.day[aria-pressed=true]>span{color:#DDD4F0}.day[aria-pressed=true]:is(.open,.rest)>i{background:#ffffff24;color:#fff}.day[aria-pressed=true]>i{opacity:1}.day[aria-pressed=true]>i.k{border-color:transparent}
+.mon{margin-top:8px}.mon>b{display:block;margin-bottom:8px}.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.grid .day>span,.grid .off>span{display:none}.grid :is(.day,.off){height:68px;padding-top:5px}.grid :is(.day,.off)>b{font-size:var(--t3);line-height:22px}.grid .day>i{width:28px;height:28px;margin-top:4px}.grid .day svg{width:16px;height:16px}.grid .now>b{color:var(--v);text-decoration:underline 2px;text-underline-offset:3px}.grid .now[aria-pressed=true]>b{color:#fff}.grid .w{font-size:var(--t4);line-height:1.45;color:var(--mute);text-align:center;white-space:nowrap;overflow:visible}
+.pn{margin-top:12px}.pn>header{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin-bottom:8px}.pn>header p{display:flex;gap:8px;color:var(--mute)}.pn svg.lk{width:20px;height:20px;margin-top:1px}.tx.s{flex:none;color:var(--v)}
 .dish{display:flex;align-items:center;gap:12px;width:100%}.dish .pic{width:64px;height:64px;border-radius:var(--r3)}.dish>.m{flex:1}.dish b,.dish small{display:block}
 .got{display:grid;gap:12px}.got .rh{padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:4px}.got .b2{margin-top:4px}
-.done{background:var(--lilac);border-radius:var(--r1);padding:20px 16px;display:flex;gap:16px;align-items:center}.done i{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:50%;background:var(--v);color:var(--lime)}
 /* choosing the dishes */
 .pickd{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));margin-top:16px}.pickd .dish{background:#fff;border:1px solid var(--line);border-radius:20px;padding:7px 15px 7px 7px}[dir=rtl] .pickd .dish{padding:7px 7px 7px 15px}.pickd .pic{width:88px;height:88px}.ck{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:var(--lilac);color:var(--v)}.ck svg{width:20px;height:20px}.ck .y{display:none}
 .pickd [aria-pressed=true]{border-color:var(--v);box-shadow:inset 0 0 0 1px var(--v)}.pickd [aria-pressed=true] .ck{background:var(--v);color:var(--lime)}.pickd [aria-pressed=true] .y{display:block}.pickd [aria-pressed=true] .n{display:none}
@@ -96,7 +95,6 @@ svg{display:block;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stro
 /* bottom bar */
 #nav{position:absolute;z-index:4;inset-inline:16px;bottom:calc(12px + var(--sb));height:56px;max-width:480px;margin:0 auto;padding:0 8px;border-radius:28px;background:var(--v);color:#fff;display:flex;align-items:center;justify-content:space-around;box-shadow:0 4px 16px #1F124533;transition:transform .2s var(--ease),opacity .2s}#nav.away{transform:translateY(90px);opacity:0;visibility:hidden;transition:transform .2s,opacity .2s,visibility 0s .2s}
 #nav button{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;min-width:48px;height:44px;border-radius:22px;font-size:var(--t4);font-weight:600}#nav button span{display:none}#nav [aria-current]{background:#fff;color:var(--v);padding:0 16px;height:40px}#nav [aria-current] span{display:block}
-#nav em{position:absolute;top:0;inset-inline-end:0;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--carrot);color:var(--vd);font-style:normal;font-size:.75rem;line-height:20px;text-align:center;box-shadow:0 0 0 2px var(--v)}#nav [aria-current] em{display:none}
 /* message and sheet */
 #toast{position:absolute;z-index:5;inset-inline:16px;bottom:calc(80px + var(--sb));display:flex;justify-content:center;pointer-events:none}#toast div{display:flex;align-items:center;gap:8px;background:var(--vd);color:#fff;border-radius:var(--r2);padding:12px 16px;font-size:var(--t4);font-weight:600;box-shadow:0 4px 16px #1F124540}#toast svg{width:20px;height:20px;color:var(--lime)}
 #sheet{position:absolute;inset:0;z-index:9;background:#1F124599;display:flex;align-items:flex-end;justify-content:center}#sheet>div{width:100%;max-width:480px;background:#fff;border-radius:var(--r1) var(--r1) 0 0;padding:24px var(--pad) calc(16px + var(--sb))}#sheet p{color:var(--mute);margin:8px 0 20px}#sheet .tx{justify-content:center;width:100%;margin-top:4px}
@@ -142,7 +140,7 @@ const dt=(d,o)=>WJ.fmt(d,lang,o).replace(/[,،]/g,'').replace(/ /g,ar()?' ':'\u0
 const WD={en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],ar:['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت']},wd=d=>d===WJ.today?t('Today','اليوم'):WD[lang][WJ.dow(d)];
 const nMeals=n=>`<span class="num">${n}</span> ${t('meals',n%100>2&&n%100<11?'وجبات':'وجبة')}`;
 const nut=m=>`<small class="num">${m.kcal} ${t('kcal','سعرة')}${t(', ','، ')}${m.protein} ${t('g protein','جم بروتين')}</small>`;
-const left=n=>n===0?t('All days are chosen','تم اختيار كل الأيام'):t(n===1?'1 day to choose':n+' days to choose',n===1?'يوم واحد بانتظار اختيارك':n===2?'يومان بانتظار اختيارك':n<11?n+' أيام بانتظار اختيارك':n+' يوماً بانتظار اختيارك');
+const PICK=()=>t('Pick a provider','اختر مزودًا'),THIS=()=>t('Choose this provider','اختر هذا المزود');
 const head=h=>`<header class="head"><button class="ib" data-a="back" aria-label="${t('Back','رجوع')}">${ico('<path d="M15 5l-7 7 7 7"/>','fl')}</button>${h?`<h2 tabindex="-1">${h}</h2>`:''}</header>`;
 const ad=()=>{const m=WJ.meal('p8_1');return`<button class="ad" data-a="kitchen" data-v="8"><span class="im"><img src="${K+m.img}" alt=""></span><span class="cap"><i>${t('Ad','إعلان')}</i>${kn(WJ.kitchen(8))}</span><b>${dn(m)}</b></button>`};
 const rcard=(k,a,label,photos)=>{const ph=photos?k.meals.filter(m=>m.img).map(m=>K+m.img).concat(k.id===8?'img/tajine.webp':[]).slice(0,3):[];return`<article class="rc"><div class="rh">${lg(k)}<div><h3>${kn(k)}</h3><small>${nMeals(k.count)}</small></div></div>${ph.length>2?`<div class="fo">${ph.map(u=>`<img src="${u}" alt="" loading="lazy">`).join('')}</div>`:''}<button class="b3" data-a="${a}" data-v="${k.id}"><span>${label}<span class="sr"> ${k.name}</span></span>${chev()}</button></article>`};
@@ -169,27 +167,26 @@ const st_=d=>WJ.dow(d)===5||WJ.dow(d)===WJ.state.extraOff?'off':rest[d]?'rest':W
 function box(d,col){const s=st_(d),p=s!=='rest'&&picks(d),k=p&&WJ.kitchen(p.kitchen),n=+d.slice(8),st=col?` style="grid-column-start:${col}"`:'';
   if(s==='off')return`<div class="off"${st}><span aria-hidden="true">${wd(d)}</span><b aria-hidden="true">${n}</b><span class="sr" style="display:block">${full(d)}, ${t('no delivery','لا يوجد توصيل')}</span></div>`;
   const say=s==='rest'?t('paused','متوقف'):p?k.name+(s==='set'?'':t(', cannot be changed','، لا يمكن تغييره')):t('not chosen yet','لم يتم الاختيار بعد');
-  return`<button class="day ${{past:'fix past',today:'fix now',locked:'fix',rest:'rest',set:'set'}[s]||'open'}" data-a="day" data-v="${d}"${st} aria-pressed="${d===sel}" aria-label="${s==='today'?t('Today, ','اليوم، '):''}${full(d)}, ${say}"><span>${wd(d)}</span><b>${n}</b>${p?`<i ${tint(k)}>${mark_(k)}</i>`:`<i>${ico(s==='rest'?PAUSE:PLUS)}</i>`}</button>`}
+  return`<button class="day ${{past:'fix past',today:'fix now',locked:'fix',rest:'rest',set:'set'}[s]||'open'}" data-a="day" data-v="${d}"${st} aria-pressed="${d===sel}" aria-label="${s==='today'?t('Today, ','اليوم، '):''}${full(d)}, ${say}"><span>${wd(d)}</span><b>${n}</b>${p?`<i class="k" ${tint(k)}>${mark_(k)}</i>`:`<i>${ico(s==='rest'?PAUSE:PLUS)}</i>`}</button>`}
 function cal(){const D=all();if(!wide)return`<div class="row days" role="group" aria-label="${t('Days','الأيام')}">${D.map(d=>box(d)).join('')}</div>`;
   const M={};D.forEach(d=>(M[d.slice(0,7)]=M[d.slice(0,7)]||[]).push(d));
   return Object.values(M).map(ds=>`<div class="mon">${Object.keys(M).length>1?`<b>${dt(ds[0],{month:'long'})}</b>`:''}<div class="grid" role="group" aria-label="${dt(ds[0],{month:'long',year:'numeric'})}">${[6,0,1,2,3,4,5].map(i=>`<span class="w" aria-hidden="true">${WD[lang][i]}</span>`).join('')}${ds.map((d,i)=>box(d,i?0:(WJ.dow(d)+1)%7+1)).join('')}</div></div>`).join('')}
-function panel(){const n=open_().length;
-  if(!sel)return`<div class="done"><i>${ico(TICK)}</i><div><h2>${t('Your meals are set until ','وجباتك جاهزة حتى ')}${dt(WJ.state.end)}</h2><small>${t('Tap a day to see its meals or change them','اضغط على أي يوم لعرض وجباته أو تغييرها')}</small></div></div>`;
-  const s=st_(sel),p=picks(sel),d=dt(sel),by=WJ.chooseBy(sel),k=p&&WJ.kitchen(p.kitchen);
+function panel(){
+  const s=st_(sel),p=picks(sel),by=WJ.chooseBy(sel),k=p&&WJ.kitchen(p.kitchen);
   const line={rest:t('This day is paused. Your plan now ends on ','هذا اليوم متوقف. تنتهي خطتك الآن يوم ')+dt(WJ.state.end),past:t('Delivered','تم التوصيل'),today:t('Delivery today','التوصيل اليوم'),locked:t("Too late to change. Changes need 3 working days' notice",'انتهى وقت التغيير. التغيير يتطلب 3 أيام عمل على الأقل'),
-    set:t('You can change this day until ','يمكنك تغيير هذا اليوم حتى ')+(by===WJ.today?t('the end of today','نهاية اليوم'):dt(by)),open:t('Choose a restaurant by ','اختر المطعم قبل نهاية ')+dt(by)}[s];
-  const top_=`<header><div><h2>${d}</h2>${s==='open'||s==='set'?`<button class="tx s" data-a="pause">${t('Pause this day','إيقاف هذا اليوم')}</button>`:''}</div><p>${s==='locked'?ico(LOCK,'lk',20):''}<span>${line}</span></p></header>`;
+    set:t('You can change this day until ','يمكنك تغيير هذا اليوم حتى ')+(by===WJ.today?t('the end of today','نهاية اليوم'):dt(by)),open:t('Choose by ','اختر قبل نهاية ')+dt(by)}[s];
+  const top_=`<header><p>${s==='locked'?ico(LOCK,'lk',20):''}<span>${line}</span></p>${s==='open'||s==='set'?`<button class="tx s" data-a="pause">${t('Pause this day','إيقاف هذا اليوم')}</button>`:''}</header>`;
   if(s==='rest')return top_+`<button class="b2" data-a="unpause">${t('Unpause this day','إلغاء إيقاف هذا اليوم')}</button>`;
-  if(s==='open')return top_+`<div class="cards">${ORDER.map(i=>rcard(WJ.kitchen(i),'pick',t('Choose this restaurant','اختر هذا المطعم'),1)).join('')}</div>`;
+  if(s==='open')return top_+`<div class="cards">${ORDER.map(i=>rcard(WJ.kitchen(i),'pick',THIS(),1)).join('')}</div>`;
   const T=WJ.totals(p.meals);
   return top_+`<div class="card got"><div class="rh">${lg(k)}<div><h3>${kn(k)}</h3><small class="num">${T.kcal.toLocaleString('en-US')} ${t('kcal','سعرة')}${t(', ','، ')}${T.protein} ${t('g protein','جم بروتين')}</small></div></div>${p.meals.map(WJ.meal).map(m=>`<div class="dish">${pic(m,k)}<span class="m"><b>${dn(m)}</b>${nut(m)}</span></div>`).join('')}${s==='set'?`<button class="b2" data-a="edit">${t('Edit meals','تعديل الوجبات')}</button>`:''}</div>`}
-const tog=()=>`<button class="tx" data-a="wide" aria-expanded="${wide}">${wide?t('Show less','عرض أقل'):t('All days','كل الأيام')}${ico(wide?'<path d="M6 15l6-6 6 6"/>':'<path d="M6 9l6 6 6-6"/>','',20)}</button>`;
-S.dates=()=>`<div class="in"><div class="dh"><h1 tabindex="-1">${left(open_().length)}</h1><span id="tog">${tog()}</span></div><div id="cal">${cal()}</div><section class="pn" id="pn">${panel()}</section></div>`;
+const tog=()=>`<button class="tx" data-a="wide" aria-expanded="${wide}" aria-label="${dt(sel,{month:'long',year:'numeric'})}, ${wide?t('Show less','عرض أقل'):t('Show all days','عرض كل الأيام')}">${dt(sel,{month:'long',year:'numeric'})}${ico(wide?'<path d="M6 15l6-6 6 6"/>':'<path d="M6 9l6 6 6-6"/>','',20)}</button>`;
+S.dates=()=>`<div class="in"><h1 class="dh" tabindex="-1">${PICK()}</h1><div class="dl"><h2 id="dd">${dt(sel)}</h2><span id="tog">${tog()}</span></div><div id="cal">${cal()}</div><section class="pn" id="pn">${panel()}</section></div>`;
 /* the chosen day sits third, so the days just before it and the ones still empty are both in view */
 function centre(smooth){const r=$('.days');if(!r)return;const d=$(`[data-v="${sel}"]`,r);if(!d)return;let b=d;for(let i=0;i<2&&b.previousElementSibling;i++)b=b.previousElementSibling;
   const a=r.getBoundingClientRect(),q=b.getBoundingClientRect(),pad=parseFloat(getComputedStyle(r).paddingInlineStart),by=ar()?q.right-(a.right-pad):q.left-(a.left+pad);r.scrollBy({left:by,behavior:smooth&&!calm()?'smooth':'instant'})}
 const fade=e=>{if(!calm())e.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:180,easing:EASE})};
-function mark(d){sel=d;const shut=wide;if(wide){wide=false;$('#tog').innerHTML=tog();$('#cal').innerHTML=cal();rows($('#cal'));fade($('#cal'))}
+function mark(d){sel=d;const shut=wide;wide=false;$('#dd').textContent=dt(sel);$('#tog').innerHTML=tog();if(shut){$('#cal').innerHTML=cal();rows($('#cal'));fade($('#cal'))}
   $$('.day').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===sel));const pn=$('#pn');pn.innerHTML=panel();fade(pn);if(shut){centre();top().el.scrollTop=0;$(`.day[data-v="${sel}"]`).focus({preventScroll:true})}else $(`.day[data-v="${sel}"]`).scrollIntoView({inline:'nearest',block:'nearest',behavior:calm()?'instant':'smooth'})}
 
 const redo=x=>{const r=top();paint(r,true);chrome();toast(x)};
@@ -200,7 +197,7 @@ S.meals=p=>{const{d,k}=p.a,K_=WJ.kitchen(k),f=D_(d,k),n=WJ.need();return head(dt
 <div class="sec" style="margin-top:24px"><h2 style="margin:0">${t(`Choose ${n} dishes`,`اختر ${n} أطباق`)}</h2><small>${t('3 meals and 1 snack','3 وجبات ووجبة خفيفة')}</small><div class="pickd">${K_.meals.map(m=>`<button class="dish" data-a="dish" data-v="${m.id}" aria-pressed="${f.includes(m.id)}">${pic(m,K_)}<span class="m"><b>${dn(m)}</b>${nut(m)}</span><span class="ck">${ico(PLUS,'n')}${ico(TICK,'y')}</span></button>`).join('')}</div>
 <p class="s note">${t(`${K_.meals.length} dishes shown here. The app has all ${K_.count}`,`${K_.meals.length} أطباق في هذا النموذج. التطبيق فيه ${K_.count}`)}</p></div></div><div class="save"><button class="b1" data-a="save"></button></div>`};
 function bar(p){const{d,k}=p.a,r=WJ.need()-D_(d,k).length,b=$('.save .b1',p.el);b.setAttribute('aria-disabled',r>0);b.textContent=r>0?t(`Choose ${r} more`,r===1?'اختر طبقاً آخر':r===2?'اختر طبقين آخرين':`اختر ${r} أطباق`):t('Save '+dt(d),'حفظ يوم '+dt(d))}
-S.choose=p=>head(dt(p.a.d))+`<div class="in"><h2 style="margin-bottom:16px">${t('Choose another restaurant','اختر مطعماً آخر')}</h2><div class="cards">${ORDER.map(i=>rcard(WJ.kitchen(i),'pick',t('Choose this restaurant','اختر هذا المطعم'),1)).join('')}</div></div>`;
+S.choose=p=>head(dt(p.a.d))+`<div class="in"><h2 style="margin-bottom:16px">${PICK()}</h2><div class="cards">${ORDER.map(i=>rcard(WJ.kitchen(i),'pick',THIS(),1)).join('')}</div></div>`;
 
 /* ---------- restaurants, as in A ---------- */
 S.list=()=>head(t('12 restaurants','12 مطعماً'))+`<div class="in cards">${ORDER.map(i=>rcard(WJ.kitchen(i),'kitchen',t('View Details','عرض التفاصيل'))).join('')}</div>`;
@@ -219,8 +216,8 @@ function rows(r){$$('.row',r).forEach(e=>{
     const f=n=>{const x=Math.min(1,(n-s)/T);if(e.touched||!e.isConnected)return;e.scrollLeft=to*(x<.5?2*x*x:1-(-2*x+2)**2/2);if(x<1)requestAnimationFrame(f)};requestAnimationFrame(f)},{threshold:.9}).observe(e)})}
 function paint(p,keep){const y=keep?p.el.scrollTop:0;p.el.innerHTML=S[p.n](p);rows(p.el);p.el.scrollTop=y;if(p.n==='meals')bar(p);if(p.n==='dates')centre()}
 function make(n,a={}){const el=document.createElement('main');el.className='page';el.tabIndex=-1;const p={n,a,el};app.append(el);paint(p);return p}
-function chrome(){const r=stack[0].n,n=WJ.state.view==='sub'?open_().length:0;nav.classList.toggle('away',stack.length>1);
-  nav.innerHTML=[['home','home',t('Home','الرئيسية')],['dates','myMeals',t('My Meals','وجباتي')],['same','subscription',t('Subscription','الاشتراك')],['same','profile',t('Profile','حسابي')]].map(([a,i,x])=>`<button data-tab="${a}"${a===r?' aria-current="page"':''} aria-label="${x}${a==='dates'&&n?', '+left(n):''}">${mask(K+'icons/ic_bn_'+i+'.svg')}<span>${x}</span>${a==='dates'&&n&&who==='sub'?`<em class="num">${n}</em>`:''}</button>`).join('');
+function chrome(){const r=stack[0].n;nav.classList.toggle('away',stack.length>1);
+  nav.innerHTML=[['home','home',t('Home','الرئيسية')],['dates','myMeals',t('My Meals','وجباتي')],['same','subscription',t('Subscription','الاشتراك')],['same','profile',t('Profile','حسابي')]].map(([a,i,x])=>`<button data-tab="${a}"${a===r?' aria-current="page"':''} aria-label="${x}">${mask(K+'icons/ic_bn_'+i+'.svg')}<span>${x}</span></button>`).join('');
   tell()}
 const tell=()=>{try{parent.postMessage({wjbti:1,lang,tab:who==='guest'?'guest':stack[0].n==='dates'?'dates':'sub'},'*')}catch(e){}};
 function slide(inn,out,fwd,done){if(calm()){done();return}const k=(ar()?-1:1)*(fwd?1:-1),ms=fwd?260:200,o={duration:ms,easing:EASE,fill:'both'};busy=performance.now()+ms;inn.style.zIndex=fwd?2:1;out.style.zIndex=fwd?1:2;
@@ -247,13 +244,15 @@ const A={back:()=>pop(),close:shut,lang:()=>setLang(t('ar','en')),list:()=>push(
   swap:()=>{const p=top();p.a.edit?push('choose',{d:p.a.d}):pop()},
   dish:(v,b)=>{const p=top(),f=D_(p.a.d,p.a.k),i=f.indexOf(v);if(i>=0)f.splice(i,1);else if(f.length<WJ.need())f.push(v);else return toast(t('You have 4 dishes. Take one off to change it','لديك 4 أطباق. أزل طبقاً لتغييره'));b.setAttribute('aria-pressed',i<0);bar(p)},
   save:()=>{const p=top(),{d,k}=p.a,f=D_(d,k);if(f.length<WJ.need())return;const was=!!picks(d);if(!WJ.pick(d,k,f))return;for(const x in draft)if(x.startsWith(d))delete draft[x];
-    const o=open_();sel=was?d:o.find(x=>x>d)||o[0]||null;wide=!sel;const r=stack[0];r.el.hidden=false;paint(r);pop(99);toast(t(dt(d)+' is saved','تم حفظ يوم '+dt(d)));
+    const o=open_();sel=was?d:o.find(x=>x>d)||o[0]||d;wide=false;const r=stack[0];r.el.hidden=false;paint(r);pop(99);toast(o.length?t(dt(d)+' is saved','تم حفظ يوم '+dt(d)):t('Saved. All your days are chosen','تم الحفظ. اخترت وجبات كل الأيام'));
     const b=$(`.day[data-v="${d}"] i`,r.el);if(b&&!calm())b.animate([{transform:'scale(.3)',opacity:0},{transform:'scale(1.12)',opacity:1,offset:.6},{transform:'none',opacity:1}],{duration:420,delay:180,easing:'ease-out',fill:'backwards'})}};
 document.addEventListener('click',e=>{const s=$('#sheet');if(e.target===s)return shut();const b=e.target.closest('[data-a],[data-tab]');if(!b||performance.now()<busy)return;
   if(b.dataset.tab){if(b.dataset.tab==='same'||(who==='guest'&&b.dataset.tab!=='home'))return A.same();return tab(b.dataset.tab)}A[b.dataset.a](b.dataset.v,b)});
 document.addEventListener('keydown',e=>{const s=$('#sheet');if(!s.hidden){if(e.key==='Escape'){e.stopPropagation();shut()}if(e.key==='Tab'){const b=$$('button',s),i=b.indexOf(document.activeElement);e.preventDefault();b[(i+(e.shiftKey?-1:1)+b.length)%b.length].focus()}}});
 document.addEventListener('dragstart',e=>e.preventDefault());
-addEventListener('message',e=>{const m=e.data;if(e.source!==parent||!m||!m.wjbti)return;if(m.lang&&m.lang!==lang)setLang(m.lang);if(m.go)start(m.go,m.fresh)});
+/* A: straight edges. B: dashed edges on the days still to choose */
+const edge=v=>document.documentElement.classList.toggle('dash',v==='b');edge(Q.get('edge'));
+addEventListener('message',e=>{const m=e.data;if(e.source!==parent||!m||!m.wjbti)return;if(m.edge)edge(m.edge);if(m.lang&&m.lang!==lang)setLang(m.lang);if(m.go)start(m.go,m.fresh)});
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>centre(),150)});
 
 document.documentElement.lang=lang;document.documentElement.dir=ar()?'rtl':'ltr';

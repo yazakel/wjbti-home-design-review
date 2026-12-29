@@ -13,6 +13,7 @@ nav{flex:none;padding:8px;display:grid;gap:8px}
 .d{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .d button{background:#312065;padding:8px 4px;display:grid;justify-items:center;align-content:center}
 .d b{font-size:15px}.d span{font-size:13px;font-weight:500;color:#DDD4F0}
+.e{display:grid;grid-template-columns:1fr 1fr;gap:8px}.e button{background:#312065;padding:0 4px;font-size:15px}
 .o{display:flex;justify-content:space-between;gap:8px}.o .g{display:flex}.o .g button{padding:0 14px;color:#DDD4F0}
 .g button[aria-pressed=true]{background:#F1FFB6;color:#1F1245}.g button[aria-pressed=true] span{color:#1F1245}
 #full{background:#FF552C;color:#1F1245;display:flex;align-items:center;gap:8px;padding:0 16px}
@@ -22,24 +23,25 @@ svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:
 main{flex:1;position:relative;min-height:0}
 iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#F9FAFB}
 @media(max-width:374px){.d{gap:4px}.d b{font-size:13px}.d span{font-size:12px}.o .g button{padding:0 10px}#full{padding:0 12px}}
-@media(min-width:700px){.d b{font-size:16px}nav{padding:16px;grid-template-columns:auto auto;justify-content:center;gap:24px}.d button{min-width:148px;padding:8px 16px}.o{gap:16px;align-items:center}#bar{width:410px;margin:0 auto;padding-top:0;height:48px}main{margin-bottom:16px}
+@media(min-width:700px){.d b{font-size:16px}nav{padding:16px;grid-template-columns:auto auto;justify-content:center;gap:24px}.d button{min-width:148px;padding:8px 16px}.o{gap:16px;align-items:center}#bar{width:410px;margin:0 auto;padding-top:0;height:48px}main{margin-bottom:16px}.e{grid-column:1/-1;width:312px;justify-self:center;margin-top:-12px}
 iframe{width:390px;max-height:844px;left:50%;margin-left:-195px;border-radius:24px}
 .is main{margin-bottom:0}.is iframe{height:844px;max-height:none;transform:scale(var(--z,1));transform-origin:top center}}
 @media(min-width:700px) and (max-width:959px){nav{grid-template-columns:auto;gap:8px}.d button{min-width:0}}
 </style></head><body>
 <nav aria-label="Prototype controls">
-<div class="g d" data-k="tab"><button data-v="guest" aria-pressed="true"><b>New customer</b><span>from A3</span></button><button data-v="sub" aria-pressed="false"><b>With a plan</b><span>from A1</span></button><button data-v="dates" aria-pressed="false"><b>Pick dates</b><span>from C</span></button></div>
+<div class="g d" data-k="tab"><button data-v="guest" aria-pressed="true"><b>New customer</b><span>from A3</span></button><button data-v="sub" aria-pressed="false"><b>With a plan</b><span>from A1</span></button><button data-v="dates" aria-pressed="false"><b>Pick dates</b><span>like the app</span></button></div>
+<div class="g e" data-k="edge" role="group" aria-label="Day boxes"><button data-v="a" aria-pressed="true">A Straight lines</button><button data-v="b" aria-pressed="false">B Dashed lines</button></div>
 <div class="o"><div class="g" data-k="lang"><button data-v="en" aria-pressed="true">English</button><button data-v="ar" aria-pressed="false" lang="ar">العربية</button></div>
 <button id="full"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Full screen</button></div>
 </nav><div id="bar" hidden><button id="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button><span id="name"></span></div><main></main>
 <script>{
 const NAMES={guest:'New customer',sub:'With a plan',dates:'Pick dates'},Q=new URLSearchParams(location.search),$=q=>document.querySelector(q),root=document.documentElement;
-const s={tab:NAMES[Q.get('screen')]?Q.get('screen'):'guest',lang:Q.get('lang')==='ar'?'ar':'en'},f=document.createElement('iframe');
-const paint=()=>{document.querySelectorAll('.g').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===s[g.dataset.k]))));$('#name').textContent=NAMES[s.tab]};
-f.title='Wjbti app';f.allow='fullscreen';f.src='app.html?lang='+s.lang+(s.tab==='dates'?'&screen=dates':'&state='+s.tab);$('main').append(f);paint();
+const s={tab:NAMES[Q.get('screen')]?Q.get('screen'):'guest',lang:Q.get('lang')==='ar'?'ar':'en',edge:Q.get('edge')==='b'?'b':'a'},f=document.createElement('iframe');
+const paint=()=>{document.querySelectorAll('.g').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===s[g.dataset.k]))));$('.e').hidden=s.tab!=='dates';$('#name').textContent=NAMES[s.tab]+(s.tab==='dates'?', '+s.edge.toUpperCase():'')};
+f.title='Wjbti app';f.allow='fullscreen';f.src='app.html?lang='+s.lang+'&edge='+s.edge+(s.tab==='dates'?'&screen=dates':'&state='+s.tab);$('main').append(f);paint();
 document.querySelectorAll('.g').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=g.dataset.k,again=s[k]===b.dataset.v;s[k]=b.dataset.v;paint();
   /* pressing the screen you are already on starts it again */
-  f.contentWindow.postMessage(k==='lang'?{wjbti:1,lang:s.lang}:{wjbti:1,go:s.tab,fresh:again},'*')}));
+  f.contentWindow.postMessage(k==='lang'?{wjbti:1,lang:s.lang}:k==='edge'?{wjbti:1,edge:s.edge}:{wjbti:1,go:s.tab,fresh:again},'*')}));
 /* the prototype reports its own screen and language, so the buttons always match what is shown */
 addEventListener('message',e=>{const m=e.data;if(e.source!==f.contentWindow||!m||!m.wjbti)return;if(['en','ar'].includes(m.lang))s.lang=m.lang;if(NAMES[m.tab])s.tab=m.tab;paint()});
 /* full screen: hides these buttons everywhere, and also the browser bars where the browser allows it */
