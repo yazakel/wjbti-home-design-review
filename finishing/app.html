@@ -26,7 +26,7 @@ img{display:block;max-width:100%}
 h1{font-size:var(--t1);line-height:1.23;font-weight:600}h2{font-size:var(--t2);line-height:1.33;font-weight:600}h1,h2,p{text-wrap:balance}h3,b{font-size:var(--t3);line-height:1.35;font-weight:600}
 [dir=rtl] :is(h1,h2,h3,b){line-height:1.45}
 small,.s{font-size:var(--t4);line-height:1.45;color:var(--mute)}
-.num{font-variant-numeric:tabular-nums}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.nw{white-space:nowrap}[dir=rtl] .menu .nw{display:block}.num{font-variant-numeric:tabular-nums}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 svg{display:block;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 [dir=rtl] .fl{transform:scaleX(-1)}
 .ic{display:block;flex:none;width:24px;height:24px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
@@ -143,7 +143,7 @@ const pic=(m,k=owner(m.id))=>m.img?`<img class="pic" src="${K+m.img}" alt="" loa
 const dt=(d,o)=>WJ.fmt(d,lang,o).replace(/[,،]/g,'').replace(/ /g,ar()?' ':'\u00a0'),full=d=>dt(d,{weekday:'long',day:'numeric',month:'long'});
 const WD={en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],ar:['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت']},wd=d=>d===WJ.today?t('Today','اليوم'):WD[lang][WJ.dow(d)];
 const nMeals=n=>`<span class="num">${n}</span> ${t('meals',n%100>2&&n%100<11?'وجبات':'وجبة')}`;
-const nut=m=>`<small class="num">${m.kcal} ${t('kcal','سعرة')}${t(', ','، ')}${m.protein} ${t('g protein','جم بروتين')}</small>`;
+const pc=m=>`<span class="nw">${m.protein} ${t('g protein,','جم بروتين،')}</span> <span class="nw">${m.carbs} ${t('g carbs','جم كربوهيدرات')}</span>`,nut=m=>`<small class="num">${m.kcal} ${t('kcal','سعرة')}<br>${pc(m)}</small>`;
 const PICK=()=>t('Pick a provider','اختر مزودًا'),THIS=()=>t('Choose this provider','اختر هذا المزود');
 const head=h=>`<header class="head"><button class="ib" data-a="back" aria-label="${t('Back','رجوع')}">${ico('<path d="M15 5l-7 7 7 7"/>','fl')}</button>${h?`<h2 tabindex="-1">${h}</h2>`:''}</header>`;
 const ad=()=>{const m=WJ.meal('p8_1');return`<button class="ad" data-a="kitchen" data-v="8"><span class="im"><img src="${K+m.img}" alt=""></span><span class="cap"><i>${t('Ad','إعلان')}</i>${kn(WJ.kitchen(8))}</span><b>${dn(m)}</b></button>`};
@@ -181,7 +181,7 @@ function panel(){
   if(s==='rest')return top_;
   if(s==='open')return top_+`<div class="cards">${ORDER.map(i=>rcard(WJ.kitchen(i),'pick',THIS(),1)).join('')}</div>`;
   const T=WJ.totals(p.meals);
-  return top_+`<div class="card got"><div class="rh">${lg(k)}<div><h3>${kn(k)}</h3><small class="num">${T.kcal.toLocaleString('en-US')} ${t('kcal','سعرة')}${t(', ','، ')}${T.protein} ${t('g protein','جم بروتين')}</small></div></div>${p.meals.map(WJ.meal).map(m=>`<div class="dish">${pic(m,k)}<span class="m"><b>${dn(m)}</b>${nut(m)}</span></div>`).join('')}${s==='set'?`<button class="b2" data-a="edit">${t('Edit meals','تعديل الوجبات')}</button>`:''}</div>`}
+  return top_+`<div class="card got"><div class="rh">${lg(k)}<div><h3>${kn(k)}</h3><small class="num">${T.kcal.toLocaleString('en-US')} ${t('kcal','سعرة')}<br>${pc(T)}</small></div></div>${p.meals.map(WJ.meal).map(m=>`<div class="dish">${pic(m,k)}<span class="m"><b>${dn(m)}</b>${nut(m)}</span></div>`).join('')}${s==='set'?`<button class="b2" data-a="edit">${t('Edit meals','تعديل الوجبات')}</button>`:''}</div>`}
 const dayName=()=>dt(sel,{weekday:'long'}),dayNum=()=>sel.split('-').reverse().join('/');
 S.dates=()=>`<div class="in"><h1 class="dh" tabindex="-1">${PICK()}</h1><div class="dl"><h2 id="dd">${dayName()}</h2><span id="dn" class="num" dir="ltr">${dayNum()}</span></div><div id="cal">${cal()}</div><section class="pn" id="pn">${panel()}</section></div>`;
 /* the chosen day sits in the middle, as in the app */
