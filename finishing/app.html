@@ -72,20 +72,20 @@ svg{display:block;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stro
 .plan{display:flex;align-items:center;gap:12px;width:100%;margin-top:20px}.plan .f{display:grid;place-items:center;flex:none;width:60px;height:60px;border-radius:var(--r2);background:var(--tile)}.plan .f svg{width:40px;height:40px;stroke-width:1.500}.plan>span:last-child{flex:1}.plan small{display:block}.plan .l{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px}.chip{font-size:var(--t4);line-height:1.45;font-weight:600;color:#005130;background:#E4F1EA;border-radius:8px;padding:2px 8px}
 .sh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}.sh small{display:flex;align-items:center;gap:6px}.sh .lg{width:20px;border-radius:5px;border:0}
 .ml{flex:0 0 min(264px,72%)}.ml .pic{width:100%;aspect-ratio:3/2;border-radius:20px;margin-bottom:12px}.ml small{display:block}
-/* the date boxes: the app's own white boxes and colours, with the restaurant's logo added */
-.dh{padding-top:20px}.dl{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;min-height:44px}
-.days{--dw:clamp(48px,calc((100vw - 80px)/5),68px);gap:8px;margin-top:4px;padding-block:4px;scroll-snap-type:x proximity}
-.day,.off{display:flex;flex-direction:column;align-items:center;text-align:center;border:1px solid var(--line);border-radius:var(--r3);background:#fff;color:var(--ink)}
-.days>*{flex:0 0 var(--dw);height:108px;padding:9px 0 0;scroll-snap-align:start}
-.day>span,.off>span{font-size:var(--t4);line-height:18px;color:var(--mute);white-space:nowrap}
-.day>b,.off>b{font-size:var(--t2);line-height:24px}
-.day>i{display:grid;place-items:center;width:40px;height:40px;margin-top:6px;border-radius:50%;overflow:hidden;color:var(--v)}.day>i img{width:100%;height:100%;object-fit:contain}.day>i.k{border:1px solid var(--line)}.day>i.k img{width:78%;height:78%}.day svg{width:20px;height:20px}
-.day.open>i{background:var(--lilac)}.dash .day.open:not([aria-pressed=true]){border:1.5px dashed #7866AE}.day.past{color:var(--mute)}.day.past>i{opacity:.5}
-.day.rest{background:#FBE9E1;border-color:#F3D3C5}.day.rest>i{color:#A33A17}
-.off{position:relative;background:#FDF1F2;border-color:#F6E1E4;color:var(--mute)}.off>b{font-weight:500}
-.day[aria-pressed=true]{background:var(--v);border-color:var(--v);color:#fff}.day[aria-pressed=true]>span{color:#DDD4F0}.day[aria-pressed=true]:is(.open,.rest)>i{background:#ffffff24;color:#fff}.day[aria-pressed=true]>i{opacity:1}.day[aria-pressed=true]>i.k{border-color:transparent}
-.mon{margin-top:8px}.mon>b{display:block;margin-bottom:8px}.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.grid .day>span,.grid .off>span{display:none}.grid :is(.day,.off){height:68px;padding-top:5px}.grid :is(.day,.off)>b{font-size:var(--t3);line-height:22px}.grid .day>i{width:28px;height:28px;margin-top:4px}.grid .day svg{width:16px;height:16px}.grid .now>b{color:var(--v);text-decoration:underline 2px;text-underline-offset:3px}.grid .now[aria-pressed=true]>b{color:#fff}.grid .w{font-size:var(--t4);line-height:1.45;color:var(--mute);text-align:center;white-space:nowrap;overflow:visible}
-.pn{margin-top:12px}.pn>header{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin-bottom:8px}.pn>header p{display:flex;gap:8px;color:var(--mute)}.pn svg.lk{width:20px;height:20px;margin-top:1px}.tx.s{flex:none;color:var(--v)}
+/* the day row, copied from the live app: 68 by 80 boxes, month, number, weekday, same colours. Only the logo is new */
+.dh{padding-top:8px;font-size:1.375rem}.dl{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}.dl>*{font-size:1rem;font-weight:600;line-height:1.5}
+.days{gap:8px;margin-top:0;padding-block:16px 4px;align-items:flex-start}
+.day,.off{position:relative;flex:0 0 68px;color:#788498}
+.bx{display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;width:68px;height:80px;border:1px solid #D3D9DF;border-radius:var(--r3);background:#fff}
+.bx>span{font-size:.75rem;line-height:16px;letter-spacing:.4px;white-space:nowrap}.bx>b{font-size:.875rem;line-height:20px}[dir=rtl] .bx>span{letter-spacing:0}
+.day.fix .bx,.day.set .bx{background:#E8F5E9;color:#6B758A}.day.fix .bx>b,.day.set .bx>b{color:#4B515D}
+.off .bx{background:#FFEBEE}.day.rest .bx{background:#DE6B35;border-color:#CF5127;color:#fff}
+.day[aria-pressed=true]:not(.rest) .bx{background:var(--v);border-color:var(--v);color:#fff}.day[aria-pressed=true]:not(.rest) .bx>b{color:#fff}.day.rest[aria-pressed=true] .bx{border:2px solid var(--v)}
+.day>i{display:grid;place-items:center;position:absolute;top:-12px;inset-inline-end:-8px;width:28px;height:28px;border:1px solid var(--line);box-shadow:0 1px 4px #1F124526;border-radius:50%;overflow:hidden}.day>i img{width:80%;height:80%;object-fit:contain}
+
+[dir=rtl] .days{padding-top:20px}[dir=rtl] .day>i{top:-17px;inset-inline-end:-9px}/* the Arabic month is longer, so the logo sits higher */
+.pn{margin-top:24px}.pn>header{margin-bottom:16px}.pn>header p{display:flex;gap:8px;color:var(--mute)}.pn>header .pz+p{margin-top:12px}.pz{display:block;width:100%;height:44px;border:2px solid #CF5127;border-radius:24px;background:#DE6B35;color:#fff;font-weight:600;text-align:center}.pz.go{background:#1FC868;border-color:#13A653}
+.pn svg.lk{width:20px;height:20px;margin-top:1px}
 .dish{display:flex;align-items:center;gap:12px;width:100%}.dish .pic{width:64px;height:64px;border-radius:var(--r3)}.dish>.m{flex:1}.dish b,.dish small{display:block}
 .got{display:grid;gap:12px}.got .rh{padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:4px}.got .b2{margin-top:4px}
 /* choosing the dishes */
@@ -112,7 +112,7 @@ svg{display:block;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stro
 <script>
 (()=>{
 const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)],Q=new URLSearchParams(location.search),K='../kit/';
-let lang=Q.get('lang')==='ar'?'ar':'en',who='guest',sel=null,wide=false;
+let lang=Q.get('lang')==='ar'?'ar':'en',who='guest',sel=null;
 const ar=()=>lang==='ar',t=(e,a)=>ar()?a:e,calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,app=$('#app'),nav=$('#nav'),EASE='cubic-bezier(.22,1,.36,1)';
 
 /* ---------- sample data: real restaurants and dishes; Sara and her days are an example ---------- */
@@ -123,7 +123,7 @@ more(7,[['r7_0','Basmati rice with minced meat and eggplant','عيش بسمتي 
 more(8,[['r8_2','American sloppy joe with linguine pasta','سلوبي جو الأمريكي مع باستا لينجويني',200,12,17,9],['r8_0','3-Color Cake','كيك 3 ألوان',180,7,25,6]]);
 const BG={2:'#080808',4:'#142F5B',5:'#F7F7F7',7:'#A5D2AC',8:'#62C9F1',10:'#F1FFED'},ZOOM={0:.88,1:.86,3:1.65,5:.96,6:.86,7:1.4,10:1.65,11:.88},ORDER=[1,2,3,4,5,6,7,8,9,10,11,0];
 const PAST={'01':8,'02':1,'03':4,'05':7,'06':2,'07':11,'08':5,'09':0};
-const startSara=()=>{WJ.load('sub');for(const n in PAST){const k=PAST[n];WJ.state.picks['2026-12-'+n]={kitchen:k,meals:WJ.kitchen(k).meals.slice(0,4).map(m=>m.id)}}sel=open_()[0];wide=false;for(const k in draft)delete draft[k];for(const k in rest)delete rest[k]};
+const startSara=()=>{WJ.load('sub');for(const n in PAST){const k=PAST[n];WJ.state.picks['2026-12-'+n]={kitchen:k,meals:WJ.kitchen(k).meals.slice(0,4).map(m=>m.id)}}sel=open_()[0];for(const k in draft)delete draft[k];for(const k in rest)delete rest[k]};
 const draft={},rest={},picks=d=>WJ.state.picks[d],picks_=()=>WJ.state.picks,owner=id=>WJ.kitchens.find(k=>k.meals.some(m=>m.id===id));
 
 /* ---------- small pieces ---------- */
@@ -164,30 +164,26 @@ ${ad()}<button class="card plan" data-a="same"><span class="f">${HEART}</span><s
 /* ---------- the date boxes ---------- */
 const all=()=>{const o=[];for(let d=WJ.state.start;d<=WJ.state.end;d=WJ.add(d,1))o.push(d);return o};
 const st_=d=>WJ.dow(d)===5||WJ.dow(d)===WJ.state.extraOff?'off':rest[d]?'rest':WJ.status(d),open_=()=>WJ.openDays().filter(d=>!rest[d]);
-function box(d,col){const s=st_(d),p=s!=='rest'&&picks(d),k=p&&WJ.kitchen(p.kitchen),n=+d.slice(8),st=col?` style="grid-column-start:${col}"`:'';
-  if(s==='off')return`<div class="off"${st}><span aria-hidden="true">${wd(d)}</span><b aria-hidden="true">${n}</b><span class="sr" style="display:block">${full(d)}, ${t('no delivery','لا يوجد توصيل')}</span></div>`;
+function box(d){const s=st_(d),p=s!=='rest'&&picks(d),k=p&&WJ.kitchen(p.kitchen),n=+d.slice(8),bx=`<span class="bx"${s==='off'?' aria-hidden="true"':''}><span>${WJ.fmt(d,lang,{month:'short'}).toUpperCase()}</span><b>${n}</b><span>${WD[lang][WJ.dow(d)].toUpperCase()}</span></span>`;
+  if(s==='off')return`<div class="off">${bx}<span class="sr" style="display:block">${full(d)}, ${t('no delivery','لا يوجد توصيل')}</span></div>`;
   const say=s==='rest'?t('paused','متوقف'):p?k.name+(s==='set'?'':t(', cannot be changed','، لا يمكن تغييره')):t('not chosen yet','لم يتم الاختيار بعد');
-  return`<button class="day ${{past:'fix past',today:'fix now',locked:'fix',rest:'rest',set:'set'}[s]||'open'}" data-a="day" data-v="${d}"${st} aria-pressed="${d===sel}" aria-label="${s==='today'?t('Today, ','اليوم، '):''}${full(d)}, ${say}"><span>${wd(d)}</span><b>${n}</b>${p?`<i class="k" ${tint(k)}>${mark_(k)}</i>`:`<i>${ico(s==='rest'?PAUSE:PLUS)}</i>`}</button>`}
-function cal(){const D=all();if(!wide)return`<div class="row days" role="group" aria-label="${t('Days','الأيام')}">${D.map(d=>box(d)).join('')}</div>`;
-  const M={};D.forEach(d=>(M[d.slice(0,7)]=M[d.slice(0,7)]||[]).push(d));
-  return Object.values(M).map(ds=>`<div class="mon">${Object.keys(M).length>1?`<b>${dt(ds[0],{month:'long'})}</b>`:''}<div class="grid" role="group" aria-label="${dt(ds[0],{month:'long',year:'numeric'})}">${[6,0,1,2,3,4,5].map(i=>`<span class="w" aria-hidden="true">${WD[lang][i]}</span>`).join('')}${ds.map((d,i)=>box(d,i?0:(WJ.dow(d)+1)%7+1)).join('')}</div></div>`).join('')}
+  return`<button class="day ${{past:'fix past',today:'fix now',locked:'fix',rest:'rest',set:'set'}[s]||'open'}" data-a="day" data-v="${d}" aria-pressed="${d===sel}" aria-label="${s==='today'?t('Today, ','اليوم، '):''}${full(d)}, ${say}">${bx}${p?`<i class="k" ${tint(k)}>${mark_(k)}</i>`:''}</button>`}
+const cal=()=>`<div class="row days" role="group" aria-label="${t('Days','الأيام')}">${all().map(box).join('')}</div>`;
 function panel(){
   const s=st_(sel),p=picks(sel),by=WJ.chooseBy(sel),k=p&&WJ.kitchen(p.kitchen);
   const line={rest:t('This day is paused. Your plan now ends on ','هذا اليوم متوقف. تنتهي خطتك الآن يوم ')+dt(WJ.state.end),past:t('Delivered','تم التوصيل'),today:t('Delivery today','التوصيل اليوم'),locked:t("Too late to change. Changes need 3 working days' notice",'انتهى وقت التغيير. التغيير يتطلب 3 أيام عمل على الأقل'),
     set:t('You can change this day until ','يمكنك تغيير هذا اليوم حتى ')+(by===WJ.today?t('the end of today','نهاية اليوم'):dt(by)),open:t('Choose by ','اختر قبل نهاية ')+dt(by)}[s];
-  const top_=`<header><p>${s==='locked'?ico(LOCK,'lk',20):''}<span>${line}</span></p>${s==='open'||s==='set'?`<button class="tx s" data-a="pause">${t('Pause this day','إيقاف هذا اليوم')}</button>`:''}</header>`;
-  if(s==='rest')return top_+`<button class="b2" data-a="unpause">${t('Unpause this day','إلغاء إيقاف هذا اليوم')}</button>`;
+  const top_=`<header>${s==='open'||s==='set'?`<button class="pz" data-a="pause">${t('Pause this day','إيقاف هذا اليوم')}</button>`:s==='rest'?`<button class="pz go" data-a="unpause">${t('Unpause this day','إلغاء إيقاف هذا اليوم')}</button>`:''}${s==='open'||s==='set'?'':`<p>${s==='locked'?ico(LOCK,'lk',20):''}<span>${line}</span></p>`}</header>`;
+  if(s==='rest')return top_;
   if(s==='open')return top_+`<div class="cards">${ORDER.map(i=>rcard(WJ.kitchen(i),'pick',THIS(),1)).join('')}</div>`;
   const T=WJ.totals(p.meals);
   return top_+`<div class="card got"><div class="rh">${lg(k)}<div><h3>${kn(k)}</h3><small class="num">${T.kcal.toLocaleString('en-US')} ${t('kcal','سعرة')}${t(', ','، ')}${T.protein} ${t('g protein','جم بروتين')}</small></div></div>${p.meals.map(WJ.meal).map(m=>`<div class="dish">${pic(m,k)}<span class="m"><b>${dn(m)}</b>${nut(m)}</span></div>`).join('')}${s==='set'?`<button class="b2" data-a="edit">${t('Edit meals','تعديل الوجبات')}</button>`:''}</div>`}
-const tog=()=>`<button class="tx" data-a="wide" aria-expanded="${wide}" aria-label="${dt(sel,{month:'long',year:'numeric'})}, ${wide?t('Show less','عرض أقل'):t('Show all days','عرض كل الأيام')}">${dt(sel,{month:'long',year:'numeric'})}${ico(wide?'<path d="M6 15l6-6 6 6"/>':'<path d="M6 9l6 6 6-6"/>','',20)}</button>`;
-S.dates=()=>`<div class="in"><h1 class="dh" tabindex="-1">${PICK()}</h1><div class="dl"><h2 id="dd">${dt(sel)}</h2><span id="tog">${tog()}</span></div><div id="cal">${cal()}</div><section class="pn" id="pn">${panel()}</section></div>`;
-/* the chosen day sits third, so the days just before it and the ones still empty are both in view */
-function centre(smooth){const r=$('.days');if(!r)return;const d=$(`[data-v="${sel}"]`,r);if(!d)return;let b=d;for(let i=0;i<2&&b.previousElementSibling;i++)b=b.previousElementSibling;
-  const a=r.getBoundingClientRect(),q=b.getBoundingClientRect(),pad=parseFloat(getComputedStyle(r).paddingInlineStart),by=ar()?q.right-(a.right-pad):q.left-(a.left+pad);r.scrollBy({left:by,behavior:smooth&&!calm()?'smooth':'instant'})}
+const dayName=()=>dt(sel,{weekday:'long'}),dayNum=()=>sel.split('-').reverse().join('/');
+S.dates=()=>`<div class="in"><h1 class="dh" tabindex="-1">${PICK()}</h1><div class="dl"><h2 id="dd">${dayName()}</h2><span id="dn" class="num" dir="ltr">${dayNum()}</span></div><div id="cal">${cal()}</div><section class="pn" id="pn">${panel()}</section></div>`;
+/* the chosen day sits in the middle, as in the app */
+function centre(smooth){const r=$('.days'),d=r&&$(`[data-v="${sel}"]`,r);if(!d)return;const a=r.getBoundingClientRect(),q=d.getBoundingClientRect();r.scrollBy({left:q.left+q.width/2-a.left-a.width/2,behavior:smooth&&!calm()?'smooth':'instant'})}
 const fade=e=>{if(!calm())e.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:180,easing:EASE})};
-function mark(d){sel=d;const shut=wide;wide=false;$('#dd').textContent=dt(sel);$('#tog').innerHTML=tog();if(shut){$('#cal').innerHTML=cal();rows($('#cal'));fade($('#cal'))}
-  $$('.day').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===sel));const pn=$('#pn');pn.innerHTML=panel();fade(pn);if(shut){centre();top().el.scrollTop=0;$(`.day[data-v="${sel}"]`).focus({preventScroll:true})}else $(`.day[data-v="${sel}"]`).scrollIntoView({inline:'nearest',block:'nearest',behavior:calm()?'instant':'smooth'})}
+function mark(d){sel=d;$('#dd').textContent=dayName();$('#dn').textContent=dayNum();$$('.day').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===sel));const pn=$('#pn');pn.innerHTML=panel();fade(pn);centre(1)}
 
 const redo=x=>{const r=top();paint(r,true);chrome();toast(x)};
 
@@ -236,7 +232,7 @@ const A={back:()=>pop(),close:shut,lang:()=>setLang(t('ar','en')),list:()=>push(
   same:()=>sheet(t('Same as the app now','كما هو في التطبيق الآن'),t('This part does not change.','هذا الجزء لا يتغير.')),
   signup:()=>sheet(t('Same steps as the app now','نفس خطوات التطبيق الآن'),t('Choosing and paying for a plan does not change. Next, see the app with a plan.','اختيار الخطة والدفع لا يتغيران. بعدها شاهد التطبيق مع خطة.'),`<button class="b1" data-a="sara">${t('See it with a plan','عرض التطبيق مع خطة')}</button>`),
   sara:()=>{$('#sheet').hidden=true;start('sub')},
-  day:v=>mark(v),wide:()=>{wide=!wide;$('#tog').innerHTML=tog();const c=$('#cal');c.innerHTML=cal();rows(c);fade(c);centre();$('[data-a=wide]').focus({preventScroll:true})},
+  day:v=>mark(v),
   pick:v=>push('meals',{d:sel,k:+v}),edit:()=>push('meals',{d:sel,k:picks(sel).kitchen,edit:1}),
   pause:()=>sheet(t('Pause this day?','إيقاف هذا اليوم؟'),t('One pause day will be used and your end date will be extended by one working day.','سيتم استخدام يوم إيقاف واحد وتمديد تاريخ الانتهاء بيوم عمل واحد.'),`<button class="b1" data-a="rest">${t('Pause this day','إيقاف هذا اليوم')}</button>`,t('Cancel','إلغاء')),
   rest:()=>{shut();let e=WJ.add(WJ.state.end,1);if(WJ.dow(e)===5)e=WJ.add(e,1);rest[sel]=1;WJ.state.end=e;redo(t(dt(sel)+' is paused','تم إيقاف يوم '+dt(sel)))},
@@ -244,15 +240,13 @@ const A={back:()=>pop(),close:shut,lang:()=>setLang(t('ar','en')),list:()=>push(
   swap:()=>{const p=top();p.a.edit?push('choose',{d:p.a.d}):pop()},
   dish:(v,b)=>{const p=top(),f=D_(p.a.d,p.a.k),i=f.indexOf(v);if(i>=0)f.splice(i,1);else if(f.length<WJ.need())f.push(v);else return toast(t('You have 4 dishes. Take one off to change it','لديك 4 أطباق. أزل طبقاً لتغييره'));b.setAttribute('aria-pressed',i<0);bar(p)},
   save:()=>{const p=top(),{d,k}=p.a,f=D_(d,k);if(f.length<WJ.need())return;const was=!!picks(d);if(!WJ.pick(d,k,f))return;for(const x in draft)if(x.startsWith(d))delete draft[x];
-    const o=open_();sel=was?d:o.find(x=>x>d)||o[0]||d;wide=false;const r=stack[0];r.el.hidden=false;paint(r);pop(99);toast(o.length?t(dt(d)+' is saved','تم حفظ يوم '+dt(d)):t('Saved. All your days are chosen','تم الحفظ. اخترت وجبات كل الأيام'));
+    const o=open_();sel=was?d:o.find(x=>x>d)||o[0]||d;const r=stack[0];r.el.hidden=false;paint(r);pop(99);toast(o.length?t(dt(d)+' is saved','تم حفظ يوم '+dt(d)):t('Saved. All your days are chosen','تم الحفظ. اخترت وجبات كل الأيام'));
     const b=$(`.day[data-v="${d}"] i`,r.el);if(b&&!calm())b.animate([{transform:'scale(.3)',opacity:0},{transform:'scale(1.12)',opacity:1,offset:.6},{transform:'none',opacity:1}],{duration:420,delay:180,easing:'ease-out',fill:'backwards'})}};
 document.addEventListener('click',e=>{const s=$('#sheet');if(e.target===s)return shut();const b=e.target.closest('[data-a],[data-tab]');if(!b||performance.now()<busy)return;
   if(b.dataset.tab){if(b.dataset.tab==='same'||(who==='guest'&&b.dataset.tab!=='home'))return A.same();return tab(b.dataset.tab)}A[b.dataset.a](b.dataset.v,b)});
 document.addEventListener('keydown',e=>{const s=$('#sheet');if(!s.hidden){if(e.key==='Escape'){e.stopPropagation();shut()}if(e.key==='Tab'){const b=$$('button',s),i=b.indexOf(document.activeElement);e.preventDefault();b[(i+(e.shiftKey?-1:1)+b.length)%b.length].focus()}}});
 document.addEventListener('dragstart',e=>e.preventDefault());
-/* A: straight edges. B: dashed edges on the days still to choose */
-const edge=v=>document.documentElement.classList.toggle('dash',v==='b');edge(Q.get('edge'));
-addEventListener('message',e=>{const m=e.data;if(e.source!==parent||!m||!m.wjbti)return;if(m.edge)edge(m.edge);if(m.lang&&m.lang!==lang)setLang(m.lang);if(m.go)start(m.go,m.fresh)});
+addEventListener('message',e=>{const m=e.data;if(e.source!==parent||!m||!m.wjbti)return;if(m.lang&&m.lang!==lang)setLang(m.lang);if(m.go)start(m.go,m.fresh)});
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>centre(),150)});
 
 document.documentElement.lang=lang;document.documentElement.dir=ar()?'rtl':'ltr';
