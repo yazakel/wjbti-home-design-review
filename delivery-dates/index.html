@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Day-before delivery planner</title>
+<meta name="claude:search" content="A planning form in Arabic and English for moving meal delivery to the day before the food is eaten. Two calendars compare the current rules with the new ones. People answer six decisions, mark yes or no and comment on each date rule, then copy all their answers as text. Also called a delivery date change questionnaire.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Figtree:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;
+--bg:#fff;--ink:#17101f;--soft:#4a3f54;--line:#b9adc4;--tint:#fff;
+--brand:#5a2583;--eat:#6a2ba0;--eatInk:#fff;--van:#ffb020;--vanInk:#2b1700;--off:#ffd0cc;--offInk:#8f1410}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,"IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,"IBM Plex Sans Arabic",system-ui,sans-serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,46px)}h2{font-size:clamp(25px,3.4vw,34px)}h3{font-size:19px}
+p{margin:0;max-width:68ch}
+.band{padding:clamp(26px,4vw,52px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto;display:grid;gap:20px}
+.top{background:var(--brand);color:#fff}
+.top p{color:#eadcf5}
+label,legend{font-weight:600;font-size:14px}
+.ctl{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:end}
+.ctl label{display:grid;gap:5px}
+input[type=date],select,button{font:inherit;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px}
+button{cursor:pointer;font-weight:600}
+:focus-visible{outline:3px solid var(--van);outline-offset:2px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button[aria-pressed=true]{background:var(--eat);color:var(--eatInk);border-color:var(--eat)}
+.cals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+.cal{display:grid;gap:10px;align-content:start}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.wd{font-size:14px;font-weight:600;color:var(--ink);text-align:center}
+.d{min-height:74px;padding:3px;border-radius:6px;border:1px solid var(--line);background:var(--bg);display:grid;grid-template-rows:18px 1fr 1fr;gap:2px;text-align:center;font-weight:600;font-size:14px;line-height:1.2}
+.d.off{background:var(--off);color:var(--offInk);border-color:transparent}
+.d.buy{outline:2px solid var(--ink);outline-offset:-1px}
+.d.sel{outline:3px solid var(--van);outline-offset:0}
+.d i{font-style:normal;border-radius:4px;display:grid;place-items:center;overflow:hidden}
+.van{background:var(--van);color:var(--vanInk)}.eat{background:var(--eat);color:var(--eatInk)}
+.d .note{grid-row:2/4}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px;border-top:1px solid var(--line)}
+.facts div{padding-top:14px;display:grid;gap:3px;align-content:start}
+.facts b{font:600 20px/1.2 Outfit,"IBM Plex Sans Arabic",system-ui,sans-serif}
+.facts span{color:var(--soft);font-size:14px}
+#trip{border:2px solid var(--eat);border-radius:10px;padding:16px 18px;display:grid;gap:12px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.steps b{display:block}.steps span{font-size:14px;color:var(--soft)}
+.tint{border-top:1px solid var(--line)}
+.sw{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.sw .d{min-height:104px;font-size:14px;grid-template-rows:22px 1fr 1fr}
+.dec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px clamp(24px,4vw,56px)}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:9px;align-content:start}
+legend{font:600 19px/1.25 Outfit,"IBM Plex Sans Arabic",system-ui,sans-serif;padding:0 0 8px}
+.opt{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);font-weight:400;font-size:15px;cursor:pointer}
+.opt:has(:checked){border-color:var(--eat);box-shadow:inset 0 0 0 1px var(--eat)}
+.opt input{width:18px;height:18px;margin:3px 0;accent-color:var(--eat)}
+.opt b{display:block}.opt small{font-size:14px;color:var(--soft)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:start;font-size:14px;color:var(--soft);font-weight:600;padding:8px 0;padding-inline-end:14px}
+td{border-top:1px solid var(--line);padding:11px 0;padding-inline-end:14px;vertical-align:top}
+td:first-child{font-weight:600;width:17%}td:nth-child(4){width:30%}
+tr.g td{font:600 20px/1.2 Outfit,"IBM Plex Sans Arabic",system-ui,sans-serif;padding-top:30px;border:0}
+.tag{display:inline-block;padding:2px 9px;border-radius:5px;font-size:14px;font-weight:600;border:1px solid var(--line)}
+.t1{background:var(--eat);color:var(--eatInk);border-color:transparent}.t2{background:var(--off);color:var(--offInk);border-color:transparent}.t3{background:var(--van);color:var(--vanInk);border-color:transparent}
+@media(max-width:640px){.cals,.dec{grid-template-columns:minmax(0,1fr)}.facts,.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}.sw{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-top:1px solid var(--line)}.stack tr.g{border:0;padding-bottom:0}.stack td,.stack td:first-child,.stack td:nth-child(4){width:auto;border:0;padding:3px 0}.stack tr:not(.g) td:nth-child(n+2){padding-inline-start:4.6em}.stack tr:not(.g) td:nth-child(n+2)::before{content:attr(data-l);float:inline-start;width:4.6em;margin-inline-start:-4.6em;color:var(--soft);font-size:14px}}
+
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3,[dir=rtl] legend{line-height:1.4}
+.bar{display:flex;justify-content:flex-end}.bar .seg button{background:transparent;color:#fff;border-color:#fff}.bar .seg button[aria-pressed=true]{background:#fff;color:var(--brand)}
+textarea,input[type=text]{font:inherit;width:100%;border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:#fff;color:var(--ink);min-height:44px;resize:vertical}
+::placeholder{color:#6b6074;opacity:1}
+.yn{display:flex;gap:6px;margin:0 0 6px}.yn button{flex:1;max-width:110px}
+.yn button[aria-pressed=true][data-v=yes]{background:#14703a;border-color:#14703a;color:#fff}
+.yn button[aria-pressed=true][data-v=no]{background:#b3201a;border-color:#b3201a;color:#fff}
+.tag{margin-top:7px;font-size:13px}
+.sug{font-size:13px;font-weight:600;color:var(--eat)}
+#copy{background:var(--eat);border-color:var(--eat);color:#fff;padding:0 26px;min-height:52px;font-size:17px}
+#left{color:var(--soft)}#copied{font-weight:600}
+#out{min-height:190px;font-size:14px}
+@media(max-width:640px){.wd,.d{font-size:13px}.stack tr:not(.g) td:nth-child(4){padding-inline-start:0}.stack tr:not(.g) td:nth-child(4)::before{display:none}.yn button{max-width:none}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="in">
+<div class="bar"><div class="seg" id="lang" role="group" aria-label="Language / اللغة"><button type="button" data-l="ar" lang="ar">العربية</button><button type="button" data-l="en" lang="en">English</button></div></div>
+<h1 data-t="h1"></h1><p data-t="intro"></p>
+</div></header>
+<main>
+<section class="band"><div class="in">
+<h2 data-t="try"></h2>
+<div class="ctl">
+<label for="buy"><span data-t="buy"></span><input type="date" id="buy"></label>
+<label for="xoff"><span data-t="xoff"></span><select id="xoff"></select></label>
+<label for="n"><span data-t="n"></span><select id="n"><option>6</option><option>12</option><option>24</option></select></label>
+<button id="reset" type="button" data-t="reset"></button>
+</div>
+<div class="ctl"><div role="group" class="seg" id="mode"><button type="button" data-m="see" data-t="see"></button><button type="button" data-m="pause" data-t="pause"></button><button type="button" data-m="hol" data-t="hol"></button></div>
+<p id="hint" style="align-self:center;color:var(--soft)"></p></div>
+<div class="cals">
+<div class="cal"><h3 data-t="now"></h3><div class="grid" id="c0"></div></div>
+<div class="cal"><h3 data-t="new"></h3><div class="grid" id="c1"></div></div>
+</div>
+<div id="trip" aria-live="polite"></div>
+<div class="facts" id="facts"></div>
+</div></section>
+<section class="band tint"><div class="in"><h2 data-t="swh"></h2><p data-t="swp"></p><div class="sw" id="sw"></div></div></section>
+<section class="band tint"><div class="in"><h2 data-t="dech"></h2><p data-t="decp"></p><form class="dec" id="dec"></form></div></section>
+<section class="band tint"><div class="in">
+<h2 data-t="rh"></h2><p data-t="rp"></p>
+<div class="seg" id="flt" role="group"></div>
+<table class="stack"><thead><tr><th data-t="c1"></th><th data-t="c2"></th><th data-t="c3"></th><th data-t="c4"></th></tr></thead><tbody id="rows"></tbody></table>
+</div></section>
+<section class="band tint"><div class="in">
+<h2 data-t="sendh"></h2><p data-t="sendp"></p>
+<label for="who" style="display:grid;gap:5px;max-width:420px"><span data-t="who"></span><input type="text" id="who" autocomplete="name" maxlength="80"></label>
+<label for="gen" style="display:grid;gap:5px"><span data-t="gen"></span><textarea id="gen" rows="3"></textarea></label>
+<div class="ctl" style="align-items:center"><button id="copy" type="button" data-t="copy"></button><span id="left"></span></div>
+<span id="copied" role="status"></span>
+<textarea id="out" readonly hidden></textarea>
+</div></section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),D=864e5;
+const WW={en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],ar:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت']};
+const MM={en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],ar:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']};
+const U={en:{
+h1:'Food arrives the day before it is eaten',intro:"The van still doesn't run on Friday. Friday's food comes on Thursday, so Friday opens up. Saturday's food would need a Friday van, so Saturday becomes the day off.",
+try:'Try a customer',buy:'Customer pays on',xoff:'Extra day off today',n:'Meal days bought',reset:'Reset example',see:'Follow a meal',pause:'Pause a day',hol:'Add a public holiday',now:"Today's rules",new:'New rules',
+h_see:'Tap a day with food to see its steps.',h_pause:'Tap a day with food to pause it. Tap again to undo.',h_hol:'Tap the date the company is closed, marked *. Tap again to undo.',
+swh:'Switch over a weekend',swp:'If the last same-day delivery is a Thursday, customers have no food on Friday (already off) and Saturday (the new day off). Nobody loses a paid meal. Their last meal day moves one day later.',
+dech:'Six things to decide',decp:'Pick one answer for each and add a comment if you like. The first two also change the calendars above.',
+rh:'Do you agree with each date change?',rp:'Read what happens after the change, then choose Yes or No. If you choose No, write what you want instead.',
+c1:'Rule',c2:'Today',c3:'After the change',c4:'Do you agree?',
+sendh:'Send your answers',sendp:'Your answers stay on this device until you copy them. Press the button, then paste the text in WhatsApp or email and send it to us.',who:'Your name',gen:'Anything we missed? (optional)',copy:'Copy my answers',
+yes:'Yes',no:'No',com:'Comment (optional)',sug:'Suggested',all:'All',none:'None (6 days a week)',
+Pays:'Pays',Van:'Van',Eat:'Eat',Off:'Off',Paused:'Paused',NoFood:'No food',Holiday:'Holiday',a_pay:'customer pays',a_van:'delivery',a_eat:'food to eat',a_hol:'public holiday',
+trip:'New rules: the meal eaten on',end:'End of',am:', 3:30 am',s1:'Last chance to choose or change it',s2:'Automatic picker fills gaps and the kitchen gets the order',s3:'Van brings it, any time that day',s4:'Customer eats it',
+f1:'First food',f2:'Wait after paying',f3:'No food on',f4:'Last food',td:'Today: ',days:n=>n+' days',and:' and ',forced:'. This customer must pick a new day; Sunday is used here.',same:'Eat same day',eatof:d=>'Eat '+d+' food',
+left:(a,b)=>a+' of '+b+' answered',ok:'Copied. Now paste it in WhatsApp or email.',bad:'Copying was blocked. Select all the text below and copy it.',
+o_t:'Day-before delivery: answers',o_n:'Name',o_l:'Language',o_d:'DECISIONS',o_r:'DATE RULES',o_g:'Anything missed',o_c:'Comment',o_m:'Not answered',o_none:'none'},
+ar:{
+h1:'الأكل يوصل قبل يوم من أكله',intro:'التوصيل ما زال متوقفاً يوم الجمعة. أكل الجمعة يوصل يوم الخميس، فيصبح الجمعة يوماً متاحاً. أكل السبت يحتاج توصيل يوم الجمعة، لذلك يصبح السبت هو يوم العطلة.',
+try:'جرّب مثال عميل',buy:'يوم دفع العميل',xoff:'يوم العطلة الإضافي حالياً',n:'عدد أيام الوجبات',reset:'إعادة المثال',see:'تتبّع وجبة',pause:'إيقاف يوم',hol:'إضافة عطلة رسمية',now:'النظام الحالي',new:'النظام الجديد',
+h_see:'اضغط على يوم فيه أكل لترى خطواته.',h_pause:'اضغط على يوم فيه أكل لإيقافه. اضغط مرة ثانية للتراجع.',h_hol:'اضغط على يوم إغلاق الشركة، وتظهر عليه علامة *. اضغط مرة ثانية للتراجع.',
+swh:'التحويل في نهاية الأسبوع',swp:'إذا كان آخر توصيل بنفس اليوم هو الخميس، لن يكون هناك أكل يوم الجمعة (عطلة أصلاً) ولا يوم السبت (العطلة الجديدة). لا يخسر أي عميل وجبة مدفوعة، وآخر يوم أكل يتأخر يوماً واحداً.',
+dech:'ستة قرارات مطلوبة',decp:'اختر إجابة واحدة لكل سؤال، وأضف تعليقاً إن أردت. أول سؤالين يغيّران التقويم في الأعلى أيضاً.',
+rh:'هل توافق على كل تغيير في التواريخ؟',rp:'اقرأ ما سيحدث بعد التغيير ثم اختر نعم أو لا. إذا اخترت لا، اكتب ما تريده بدلاً منه.',
+c1:'البند',c2:'حالياً',c3:'بعد التغيير',c4:'هل توافق؟',
+sendh:'أرسل إجاباتك',sendp:'إجاباتك تبقى على هذا الجهاز حتى تنسخها. اضغط الزر، ثم الصق النص في واتساب أو البريد وأرسله لنا.',who:'اسمك',gen:'هل نسينا شيئاً؟ (اختياري)',copy:'نسخ إجاباتي',
+yes:'نعم',no:'لا',com:'تعليق (اختياري)',sug:'مقترح',all:'الكل',none:'لا يوجد (6 أيام في الأسبوع)',
+Pays:'الدفع',Van:'توصيل',Eat:'أكل',Off:'عطلة',Paused:'موقوف',NoFood:'لا أكل',Holiday:'عطلة',a_pay:'يوم الدفع',a_van:'توصيل',a_eat:'يوجد أكل',a_hol:'عطلة رسمية',
+trip:'النظام الجديد: الوجبة التي تؤكل يوم',end:'نهاية',am:'، 3:30 صباحاً',s1:'آخر فرصة لاختيار الوجبة أو تغييرها',s2:'الاختيار التلقائي يكمل الناقص ويصل الطلب للمطبخ',s3:'يصل الأكل في أي وقت خلال اليوم',s4:'العميل يأكل الوجبة',
+f1:'أول يوم أكل',f2:'الانتظار بعد الدفع',f3:'لا يوجد أكل يوم',f4:'آخر يوم أكل',td:'حالياً: ',days:n=>n===1?'يوم واحد':n===2?'يومان':n<=10?n+' أيام':n+' يوماً',and:' و',forced:'. يجب أن يختار هذا العميل يوماً جديداً، واستخدمنا الأحد هنا.',same:'يؤكل بنفس اليوم',eatof:d=>'أكل توصيل '+d,
+left:(a,b)=>'تمت الإجابة على '+a+' من '+b,ok:'تم النسخ. الصقه الآن في واتساب أو البريد.',bad:'تعذّر النسخ. حدّد كل النص في الأسفل وانسخه.',
+o_t:'التوصيل قبل يوم: الإجابات',o_n:'الاسم',o_l:'Language',o_d:'القرارات',o_r:'بنود التواريخ',o_g:'أشياء ناقصة',o_c:'تعليق',o_m:'بدون إجابة',o_none:'لا يوجد'}};
+const Q=[
+{k:'lead',q:'How much notice does the kitchen get?',o:[
+['Keep 2 open days before delivery','Kitchens work exactly as now. A new customer waits one more day for their first food.'],
+['Cut it to 1 open day','First food stays on the same date as today, but every order reaches the kitchen a day later than now.']]},
+{k:'off',q:'What happens to extra days off already chosen?',o:[
+['They move a day with everything else','Thursday off becomes Friday off, so the two days off stay together: Friday and Saturday.'],
+['Keep the weekday the customer picked','Thursday stays off, but the days off are split: Thursday and Saturday. Anyone with Saturday off must pick a new day.']]},
+{k:'booked',q:'What happens to meals already booked?',o:[
+['Same delivery, eaten the next day','Kitchens change nothing. Tell customers their booked meals are now for the day after.'],
+['Same eating day, delivered a day earlier','Customers see no change, but kitchens make two days of food on the day before the switch. Saturday bookings still have to move.']]},
+{k:'when',q:'When do we switch?',o:[
+['After a Thursday delivery','The gap falls on the weekend, next to a day that is already off.'],
+['In the middle of the week','Possible, but customers get a working day with no new food.']]},
+{k:'hol',q:'What does a public holiday date mean in Settings?',o:[
+['No kitchen and no delivery that day','A Thursday holiday still has food, delivered Wednesday. Friday is the day without food.'],
+['No food eaten that day','Staff enter the eating day. Settings must turn it into the day before for the kitchen.']]},
+{k:'time',q:'What do customers see for delivery time?',o:[
+['Any time during the day before','Gives the delivery company the whole day. The morning and evening choice is hidden.'],
+['Keep morning and evening windows','Only if the delivery company can keep to them.']]}];
+
+
+const QA=[
+['كم مهلة المطبخ قبل التوصيل؟',[['تبقى يومي عمل قبل التوصيل','المطابخ تعمل كما هي الآن. العميل الجديد ينتظر يوماً إضافياً لأول وجبة.'],['نقللها إلى يوم عمل واحد','أول وجبة تبقى بنفس تاريخها الحالي، لكن كل طلب يصل للمطبخ متأخراً يوماً عن الآن.']]],
+['ماذا يحدث ليوم العطلة الإضافي الذي اختاره العملاء؟',[['يتحرك يوماً مثل باقي التواريخ','عطلة الخميس تصبح الجمعة، فيبقى يوما العطلة متتاليين: الجمعة والسبت.'],['يبقى نفس اليوم الذي اختاره العميل','يبقى الخميس عطلة، لكن العطلة تنقسم: الخميس والسبت. من اختار السبت يجب أن يختار يوماً جديداً.']]],
+['ماذا يحدث للوجبات المحجوزة مسبقاً؟',[['نفس يوم التوصيل، وتؤكل في اليوم التالي','لا يتغير شيء على المطابخ. نبلغ العملاء أن وجباتهم المحجوزة أصبحت لليوم التالي.'],['نفس يوم الأكل، وتوصل قبله بيوم','لا يلاحظ العميل فرقاً، لكن المطابخ تجهز أكل يومين في اليوم السابق للتحويل. وحجوزات السبت يجب نقلها في كل الأحوال.']]],
+['متى نبدأ النظام الجديد؟',[['بعد توصيل يوم خميس','يكون يوم الانقطاع في نهاية الأسبوع بجانب يوم هو عطلة أصلاً.'],['في وسط الأسبوع','ممكن، لكن سيمر على العملاء يوم عمل بدون أكل جديد.']]],
+['ماذا يعني تاريخ العطلة الرسمية في الإعدادات؟',[['لا مطبخ ولا توصيل في ذلك اليوم','إذا كانت العطلة يوم الخميس فالأكل موجود لأنه وصل الأربعاء، ويكون الجمعة بدون أكل.'],['لا يوجد أكل في ذلك اليوم','الموظف يدخل يوم الأكل، والنظام يحوله إلى اليوم السابق للمطبخ.']]],
+['ماذا يرى العميل عن وقت التوصيل؟',[['أي وقت خلال اليوم السابق','يعطي شركة التوصيل اليوم كاملاً، ويختفي اختيار الصباح والمساء.'],['تبقى فترتا الصباح والمساء','فقط إذا كانت شركة التوصيل تستطيع الالتزام بهما.']]]];
+// status: 1 shown one day later, 2 breaks unless fixed, 3 decision, 0 stays
+const TT={en:['Stays the same','Show the next day','Needs a fix','Needs a decision'],ar:['لا يتغير','يظهر اليوم التالي','يحتاج تعديلاً','يحتاج قراراً']};
+const R=[
+['Buying a plan'],
+['First day of food','3 open days after paying. Pay Sunday, eat Wednesday.','Van comes Wednesday, first food is Thursday.',3],
+['Start day picker','Any delivery day from the earliest date. No Friday.','Shows eating days: Friday is allowed, Saturday is not.',1],
+['Fixed day off','"Friday is always off", written in the plan steps and coloured red in the calendar.','Saturday is off, in English and Arabic.',1],
+['Extra day off (5-day plans)','Pick any day from Saturday to Thursday.','Pick any day from Sunday to Friday.',3],
+['Last day of the plan','The last delivery, which is also the last food.','Last food is one day after the last delivery. Same number of meals.',1],
+['Buying the next plan','Starts on the first open day after the current plan.','Same, with every date shown one day later. No gap and no overlap.',1],
+['Sale prices and promo codes','Run on real calendar dates.','No link to delivery.',0],
+['Choosing meals'],
+['Last chance to choose or change','3 open days before delivery. Saturday locks after Tuesday.','Same moment. The meal is now called Sunday\'s, still locked after Tuesday.',3],
+['Automatic meal picker','Runs every night at 3:30 am Kuwait time, 2 open days before delivery. A second run the next night catches misses.','Same night, same delivery. It fills the meal eaten the day after.',3],
+['My Meals calendar','A day means both delivery and eating.','Each day shows the food eaten, delivered the day before.',1],
+['"Today and the next 2 days" lock message','Tells customers which days they can\'t edit.','One more day is locked. The wording must change.',2],
+['Restaurants and menu for a day','Tapping a day shows that day\'s menu.','Tapping Friday must show the restaurant\'s Thursday menu.',1],
+['Today\'s Meals on Home','Shows food delivered today.','Must show yesterday\'s delivery. If not, it shows tomorrow\'s food as today\'s.',2],
+['Home on the last day of food','The plan ends the night after the last delivery.','The customer still has food that day, but the plan has already ended. It must stay open one more day.',2],
+['Pausing and stopping'],
+['Pause a day','Any open day past the notice. Friday can\'t be paused.','Pausing Friday stops Thursday\'s van. Friday can be paused, Saturday can\'t.',1],
+['What a pause costs','One pause day, and the plan ends one open day later.','The same.',0],
+['Undo a pause','Until the same 3-day notice.','Same moment. The day is shown one later.',1],
+['Staff pause inside the notice','Staff pick the delivery day.','The panel must say which day the food is for, or staff will pause the wrong one.',2],
+['Public holiday','No food that day. The plan gets one extra day.','The day without food is the day after the closed day.',3],
+['Staff cancel a plan','Deliveries stop from a set date.','Food stops one day after deliveries do. The refund estimate is the same.',1],
+['Staff change an extra day off','The new day starts after 2 open days.','Same timing. The list of days becomes Sunday to Friday.',3],
+['Kitchen and delivery'],
+['Restaurant weekly menu','Saturday to Thursday.','Still by delivery day, Saturday to Thursday.',0],
+['Kitchen orders, PDF and Excel','One date on each order.','Keep the delivery date and add "Eat on", so the label on the box is right.',2],
+['Driver order list','By delivery day.','The same.',0],
+['Delivery time','One window for everyone, or a morning and evening choice.','Depends on what the delivery company can promise.',3],
+['Weekly delivery limit','5 or 6 a week, counted from Saturday.','Still counted by delivery day.',0],
+['Staff "create today\'s orders" button','Makes missing orders for today.','Still delivers today. The food is for tomorrow.',2],
+['Messages and reports'],
+['Order page in the app','Shows the delivery date.','Show both: "Arrives Thursday, for Friday".',2],
+['Order status notification','Only says the order status changed.','Add which day the food is for.',2],
+['Note in the plan steps','Already says orders are "consumed the next day", and to choose 3 days ahead.','The first part becomes true. Recheck the number of days.',2],
+['Payouts, accounting and restaurant reports','By delivery date.','The same, so months and payouts don\'t shift.',0],
+['Client screens and delivery coverage report','One date for each meal.','Keep the delivery date and show the eating day beside it.',2],
+['On switch day'],
+['Meals already booked','Saved against a single day.','Either the eating day moves later or the delivery moves earlier.',3],
+['Customers on an old app version','Friday is off, dates are delivery dates.','They keep seeing the arrival day until they update. Ask them to update and send a message.',2]];
+
+
+const RA=[
+['شراء الاشتراك'],
+['أول يوم أكل','بعد 3 أيام عمل من الدفع. يدفع الأحد ويأكل الأربعاء.','التوصيل يوم الأربعاء وأول أكل يوم الخميس.'],
+['اختيار يوم البداية','أي يوم توصيل من أقرب تاريخ متاح، ما عدا الجمعة.','تظهر أيام الأكل: الجمعة متاح والسبت غير متاح.'],
+['يوم العطلة الثابت','مكتوب "الجمعة عطلة دائمة" في خطوات الاشتراك، ولونه أحمر في التقويم.','السبت هو العطلة، بالعربي والإنجليزي.'],
+['يوم العطلة الإضافي (اشتراك 5 أيام)','يختار أي يوم من السبت إلى الخميس.','يختار أي يوم من الأحد إلى الجمعة.'],
+['آخر يوم في الاشتراك','آخر توصيل، وهو أيضاً آخر أكل.','آخر أكل بعد آخر توصيل بيوم. عدد الوجبات لا يتغير.'],
+['شراء الاشتراك التالي','يبدأ في أول يوم متاح بعد نهاية الاشتراك الحالي.','نفس الشيء، وكل تاريخ يظهر متأخراً يوماً. بدون فراغ أو تداخل.'],
+['العروض وأكواد الخصم','تعمل حسب تواريخ التقويم العادية.','ليس لها علاقة بالتوصيل.'],
+['اختيار الوجبات'],
+['آخر فرصة للاختيار أو التغيير','قبل التوصيل بـ 3 أيام عمل. يُقفل يوم السبت بعد نهاية الثلاثاء.','نفس الوقت. الوجبة الآن اسمها وجبة الأحد وتُقفل أيضاً بعد نهاية الثلاثاء.'],
+['الاختيار التلقائي للوجبات','يعمل كل ليلة الساعة 3:30 صباحاً بتوقيت الكويت، قبل التوصيل بيومي عمل. ويعمل مرة ثانية في الليلة التالية لإكمال الناقص.','نفس الليلة ونفس التوصيل، لكنه يختار وجبة اليوم الذي بعد التوصيل.'],
+['تقويم وجباتي','اليوم يعني التوصيل والأكل معاً.','كل يوم يعرض ما يؤكل فيه، والتوصيل قبله بيوم.'],
+['رسالة قفل "اليوم واليومين القادمين"','توضح للعميل الأيام التي لا يمكن تعديلها.','يزيد يوم مقفل واحد، ويجب تغيير النص.'],
+['المطاعم والقائمة لكل يوم','الضغط على يوم يعرض قائمة نفس اليوم.','الضغط على الجمعة يجب أن يعرض قائمة المطعم ليوم الخميس.'],
+['وجبات اليوم في الصفحة الرئيسية','تعرض الأكل الذي يصل اليوم.','يجب أن تعرض ما وصل أمس، وإلا سيظهر أكل الغد على أنه أكل اليوم.'],
+['الصفحة الرئيسية في آخر يوم أكل','ينتهي الاشتراك في الليلة التي بعد آخر توصيل.','العميل ما زال عنده أكل في ذلك اليوم لكن الاشتراك انتهى. يجب أن يبقى مفتوحاً يوماً إضافياً.'],
+['الإيقاف والإلغاء'],
+['إيقاف يوم','أي يوم متاح بعد مدة المهلة. لا يمكن إيقاف الجمعة.','إيقاف الجمعة يلغي توصيل الخميس. يمكن إيقاف الجمعة ولا يمكن إيقاف السبت.'],
+['ما يُخصم عند الإيقاف','يوم واحد من رصيد الإيقاف، وينتهي الاشتراك بعد يوم عمل إضافي.','نفس الشيء.'],
+['التراجع عن الإيقاف','ممكن حتى نفس مهلة الـ 3 أيام.','نفس الوقت، واليوم يظهر متأخراً يوماً.'],
+['إيقاف الموظف خلال المهلة','الموظف يختار يوم التوصيل.','يجب أن توضح لوحة التحكم لأي يوم هذا الأكل، وإلا سيوقف الموظف اليوم الخطأ.'],
+['العطلة الرسمية','لا يوجد أكل في ذلك اليوم، ويزيد الاشتراك يوماً.','اليوم الذي بدون أكل هو اليوم التالي ليوم الإغلاق.'],
+['إلغاء الاشتراك من الموظف','يتوقف التوصيل من تاريخ محدد.','يتوقف الأكل بعد توقف التوصيل بيوم. تقدير المبلغ المسترد لا يتغير.'],
+['تغيير يوم العطلة الإضافي من الموظف','يبدأ اليوم الجديد بعد يومي عمل.','نفس التوقيت، وتصبح الأيام المتاحة من الأحد إلى الجمعة.'],
+['المطبخ والتوصيل'],
+['قائمة المطعم الأسبوعية','من السبت إلى الخميس.','تبقى حسب يوم التوصيل، من السبت إلى الخميس.'],
+['طلبات المطبخ وملفات PDF و Excel','تاريخ واحد على كل طلب.','يبقى تاريخ التوصيل ونضيف "يؤكل يوم" حتى يكون ملصق العلبة صحيحاً.'],
+['قائمة طلبات السائق','حسب يوم التوصيل.','نفس الشيء.'],
+['وقت التوصيل','فترة واحدة للجميع، أو اختيار بين الصباح والمساء.','يعتمد على ما تستطيع شركة التوصيل الالتزام به.'],
+['حد التوصيل الأسبوعي','5 أو 6 مرات في الأسبوع، ويبدأ العد من السبت.','يبقى العد حسب يوم التوصيل.'],
+['زر الموظف "إنشاء طلبات اليوم"','ينشئ الطلبات الناقصة لليوم.','التوصيل يبقى اليوم، لكن الأكل للغد.'],
+['الرسائل والتقارير'],
+['صفحة الطلب في التطبيق','تعرض تاريخ التوصيل.','تعرض الاثنين: "يصل الخميس، لأكل الجمعة".'],
+['إشعار حالة الطلب','يذكر فقط أن حالة الطلب تغيرت.','نضيف لأي يوم هذا الأكل.'],
+['الملاحظة في خطوات الاشتراك','تقول حالياً إن الطلب "يؤكل في اليوم التالي"، وأن الاختيار يكون قبل 3 أيام.','الجزء الأول يصبح صحيحاً، ونراجع عدد الأيام.'],
+['المستحقات والمحاسبة وتقارير المطاعم','حسب تاريخ التوصيل.','نفس الشيء، حتى لا تتغير الأشهر والمستحقات.'],
+['صفحات العملاء وتقرير تغطية التوصيل','تاريخ واحد لكل وجبة.','يبقى تاريخ التوصيل ويظهر يوم الأكل بجانبه.'],
+['يوم التحويل'],
+['الوجبات المحجوزة مسبقاً','محفوظة على يوم واحد.','إما يتأخر يوم الأكل أو يتقدم يوم التوصيل.'],
+['العملاء على نسخة قديمة من التطبيق','الجمعة عطلة، والتواريخ هي تواريخ التوصيل.','يستمرون برؤية يوم الوصول حتى يحدّثوا التطبيق. نطلب منهم التحديث ونرسل لهم رسالة.']];
+{let i=0;R.forEach((r,j)=>{r.ar=RA[j];if(r.length>1)r.id='R'+String(++i).padStart(2,'0')})}
+const RL=R.filter(r=>r.id);
+
+const parse=s=>{const[a,b,c]=s.split('-').map(Number);return Math.round(Date.UTC(a,b-1,c)/D)};
+const dt=n=>new Date(n*D),dow=n=>dt(n).getUTCDay();
+const fresh=()=>({buy:'2027-01-03',xoff:'',n:'12',mode:'see',pause:[],hol:[],sel:null,flt:-1});
+let S={...fresh(),ans:{},dc:{},yn:{},rc:{},who:'',gen:'',lang:/^ar/i.test(navigator.language||'')?'ar':'en'};
+try{S={...S,...JSON.parse(localStorage.getItem('wj-dates-answers')||'{}')}}catch(e){}
+const ql=new URLSearchParams(location.search).get('lang');if(ql==='ar'||ql==='en')S.lang=ql;
+const save=()=>{try{localStorage.setItem('wj-dates-answers',JSON.stringify(S))}catch(e){}};
+const u=k=>U[S.lang][k],W=i=>WW[S.lang][i],ar=()=>S.lang==='ar';
+const wd=i=>ar()?W(i):W(i).slice(0,3);
+const nice=n=>wd(dow(n))+' '+dt(n).getUTCDate()+' '+MM[S.lang][dt(n).getUTCMonth()];
+const qt=(q,i)=>ar()?{q:QA[i][0],o:QA[i][1]}:q,rt=r=>ar()?r.ar:r;
+const a=k=>+(S.ans[k]||0),H=n=>S.hol.includes(n);
+const openD=n=>dow(n)!==5&&!H(n);
+const add=(f,c,ok)=>{let n=f;while(c>0){n++;if(ok(n))c--}return n};
+
+const plan=nw=>{
+ const shift=nw?1:0,fast=nw&&a('lead')===1,cut=fast?2:3,kit=fast?1:2,buy=parse(S.buy);
+ let x=S.xoff===''?null:+S.xoff,forced=false;
+ if(nw&&x!==null&&a('off')===1){if(x===6)forced=true;else x=(x+6)%7}
+ const base=n=>dow(n)!==5&&dow(n)!==x;
+ let c=add(buy,cut,n=>dow(n)!==5);while(!base(c)||H(c))c++;
+ const del=[];for(let g=0;del.length<+S.n&&g<400;g++,c++)if(base(c)&&!H(c)&&!S.pause.includes(c))del.push(c);
+ const back=(d,k)=>{let t=d;while(add(t,k,openD)>d||t===d)t--;return t};
+ return{shift,buy,x,forced,del,base,first:del[0],last:del[del.length-1],
+  lock:d=>back(d,cut),make:d=>{let t=back(d,kit);while(add(t-1,kit,openD)===d)t--;return t}};
+};
+
+
+const cal=(p,id,end)=>{
+ const s=p.buy-(dow(p.buy)+1)%7,box=[6,0,1,2,3,4,5].map(i=>`<div class="wd">${wd(i)}</div>`);
+ for(let n=s;n<=end;n++){
+  const v=p.del.includes(n),f=n-p.shift,e=p.del.includes(f),inP=f>=p.first&&f<=p.last;
+  let why='';
+  if(inP&&!e)why=S.pause.includes(f)?u('Paused'):H(f)?u(p.shift?'NoFood':'Holiday'):u('Off');
+  const cls=['d',why&&'off',n===p.buy&&'buy',S.sel!==null&&f===S.sel&&e&&'sel'].filter(Boolean).join(' ');
+  const say=[nice(n),n===p.buy&&u('a_pay'),v&&u('a_van'),e&&u('a_eat'),why,H(n)&&u('a_hol')].filter(Boolean).join(', ');
+  const van=v?`<i class="van">${u('Van')}</i>`:'',eat=e?`<i class="eat">${u('Eat')}</i>`:'';
+  const note=t=>`<i class="note">${t}</i>`;
+  const body=n===p.buy?note(u('Pays')):v||e?(van||(why?`<i>${why}</i>`:'<i></i>'))+(eat||(why&&v?`<i>${why}</i>`:'')):why?note(why):H(n)?note(u('Holiday')):'';
+  box.push(`<button type="button" class="${cls}" data-n="${n}" data-s="${p.shift}" aria-label="${say}"><span>${dt(n).getUTCDate()}${H(n)?'*':''}</span>${body}</button>`);
+ }
+ $(id).innerHTML=box.join('');
+};
+const render=()=>{
+ const p=[plan(0),plan(1)];
+ let end=Math.max(p[0].last,p[1].last+1);end+=(5-dow(end)+7)%7;
+ cal(p[0],'c0',end);cal(p[1],'c1',end);
+ $('buy').value=S.buy;$('n').value=S.n;$('xoff').value=S.xoff;
+ document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.mode));
+ $('hint').textContent=u('h_'+S.mode);
+ const q=p[1],d=S.sel!==null&&q.del.includes(S.sel)?S.sel:q.del.find(n=>dow(n)===4)??q.first;
+ $('trip').innerHTML=`<h3>${u('trip')} ${W(dow(d+1))} ${dt(d+1).getUTCDate()} ${MM[S.lang][dt(d+1).getUTCMonth()]}</h3><div class="steps">`+[
+  [u('end')+' '+nice(q.lock(d)),u('s1')],[nice(q.make(d))+u('am'),u('s2')],[nice(d),u('s3')],[nice(d+1),u('s4')]].map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')+'</div>';
+ const offs=p=>{const l=[(5+p.shift)%7];if(p.x!==null)l.unshift((p.x+p.shift)%7);return l.map(W).join(u('and'))};
+ const w=p.map(x=>u('days')(x.first+x.shift-x.buy)),t=u('td');
+ $('facts').innerHTML=[[u('f1'),nice(q.first+1),t+nice(p[0].first)],[u('f2'),w[1],t+w[0]],[u('f3'),offs(q),t+offs(p[0])+(q.forced?u('forced'):'')],[u('f4'),nice(q.last+1),t+nice(p[0].last)]].map(f=>`<div><span>${f[0]}</span><b>${f[1]}</b><span>${f[2]}</span></div>`).join('');
+ save();
+};
+const count=()=>{$('left').textContent=u('left')(Q.filter(q=>S.ans[q.k]!==undefined).length+RL.filter(r=>S.yn[r.id]).length,Q.length+RL.length);$('out').hidden=true;$('copied').textContent='';save()};
+const rows=()=>{
+ document.querySelectorAll('#flt button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.f===S.flt));
+ let g='',out='';
+ for(const r of R){const t=rt(r);if(!r.id){g=`<tr class="g"><td colspan="4">${t[0]}</td></tr>`;continue}
+  if(S.flt>-1&&r[3]!==S.flt)continue;out+=g;g='';
+  out+=`<tr><td>${t[0]}<br><span class="tag t${r[3]}">${TT[S.lang][r[3]]}</span></td><td data-l="${u('c2')}">${t[1]}</td><td data-l="${u('c3')}">${t[2]}</td><td><div class="yn" role="group" aria-label="${u('c4')} ${t[0].replace(/"/g,'')}">`+['yes','no'].map(v=>`<button type="button" data-r="${r.id}" data-v="${v}" aria-pressed="${S.yn[r.id]===v}">${u(v)}</button>`).join('')+`</div><textarea rows="1" id="rc-${r.id}" data-rc="${r.id}" dir="auto" aria-label="${u('com')}" placeholder="${u('com')}"></textarea></td></tr>`}
+ $('rows').innerHTML=out;
+ document.querySelectorAll('[data-rc]').forEach(e=>e.value=S.rc[e.dataset.rc]||'');
+};
+const words=()=>{
+ document.documentElement.lang=S.lang;document.documentElement.dir=ar()?'rtl':'ltr';
+ document.title=ar()?'مخطط التوصيل قبل يوم':'Day-before delivery planner';
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=u(e.dataset.t));
+ document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===S.lang));
+ $('xoff').innerHTML=`<option value="">${u('none')}</option>`+[6,0,1,2,3,4].map(i=>`<option value="${i}">${W(i)}</option>`).join('');
+ const V=`<i class="van">${u('Van')}</i>`,E=t=>`<i class="eat">${t}</i>`;
+ $('sw').innerHTML=[[3,V,E(u('same'))],[4,V,E(u('same'))],[5,`<i>${u('Off')}</i>`,''],[6,V,`<i>${u('NoFood')}</i>`],[0,V,E(u('eatof')(wd(6)))],[1,V,E(u('eatof')(wd(0)))]].map(s=>`<div class="d${s[0]>4?' off':''}"><span>${wd(s[0])}</span>${s[1]}${s[2]}</div>`).join('');
+ $('dec').innerHTML=Q.map((q,i)=>{const t=qt(q,i);return`<fieldset><legend>${t.q}</legend>`+t.o.map((o,j)=>`<label class="opt" for="${q.k+j}"><input type="radio" name="${q.k}" id="${q.k+j}" value="${j}"${S.ans[q.k]===String(j)?' checked':''}><span>${j?'':`<span class="sug">${u('sug')}</span>`}<b>${o[0]}</b><small>${o[1]}</small></span></label>`).join('')+`<textarea rows="1" id="dc-${q.k}" data-dc="${q.k}" dir="auto" aria-label="${u('com')}" placeholder="${u('com')}"></textarea></fieldset>`}).join('');
+ document.querySelectorAll('[data-dc]').forEach(e=>e.value=S.dc[e.dataset.dc]||'');
+ $('flt').innerHTML=[-1,2,3,1,0].map(f=>`<button type="button" data-f="${f}">${f<0?u('all'):TT[S.lang][f]} (${RL.filter(r=>f<0||r[3]===f).length})</button>`).join('');
+ $('who').value=S.who;$('gen').value=S.gen;
+ rows();render();count();
+};
+const flat=s=>(s||'').trim().replace(/\s*\n+\s*/g,' / ');
+const text=()=>{
+ const c=x=>flat(x)?` | ${u('o_c')}: ${flat(x)}`:'',miss=[],d=new Date(),z=n=>String(n).padStart(2,'0');
+ const L=[u('o_t'),`${u('o_n')}: ${flat(S.who)||'-'}`,`${u('o_l')}: ${S.lang} | ${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`,'',u('o_d')];
+ Q.forEach((q,i)=>{const t=qt(q,i),v=S.ans[q.k],id='D'+(i+1);if(v===undefined)miss.push(id);
+  if(v!==undefined||flat(S.dc[q.k]))L.push(`${id} ${t.q} ${v===undefined?'-':`[${v==='0'?'A':'B'}] ${t.o[v][0]}`}${c(S.dc[q.k])}`)});
+ L.push('',u('o_r'));
+ RL.forEach(r=>{const v=S.yn[r.id];if(!v)miss.push(r.id);if(v||flat(S.rc[r.id]))L.push(`${r.id} ${rt(r)[0]}: ${v?`[${v.toUpperCase()}]${ar()?' '+u(v):''}`:'-'}${c(S.rc[r.id])}`)});
+ if(flat(S.gen))L.push('',`${u('o_g')}: ${flat(S.gen)}`);
+ L.push('',`${u('o_m')}: ${miss.join(', ')||u('o_none')}`);return L.join('\n');
+};
+
+const tog=(l,n)=>l.includes(n)?l.filter(x=>x!==n):[...l,n];
+$('lang').onclick=e=>{if(e.target.dataset.l){S.lang=e.target.dataset.l;words()}};
+$('buy').onchange=e=>{if(e.target.value){S.buy=e.target.value;S.pause=[];S.hol=[];S.sel=null}render()};
+$('xoff').onchange=e=>{S.xoff=e.target.value;S.pause=[];S.sel=null;render()};
+$('n').onchange=e=>{S.n=e.target.value;render()};
+$('reset').onclick=()=>{S={...S,...fresh(),flt:S.flt};render()};
+$('mode').onclick=e=>{const m=e.target.dataset.m;if(m){S.mode=m;render()}};
+$('flt').onclick=e=>{if(e.target.dataset.f){S.flt=+e.target.dataset.f;rows();save()}};
+$('dec').onsubmit=e=>e.preventDefault();
+$('dec').onchange=e=>{if(e.target.type==='radio'){S.ans[e.target.name]=e.target.value;S.sel=null;render();count()}};
+$('rows').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;const{r,v}=b.dataset;
+ if(S.yn[r]===v)delete S.yn[r];else S.yn[r]=v;
+ b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',S.yn[r]===x.dataset.v));count()};
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.dataset.rc)S.rc[t.dataset.rc]=t.value;else if(t.dataset.dc)S.dc[t.dataset.dc]=t.value;else if(t.id==='who'||t.id==='gen')S[t.id]=t.value;else return;count()});
+for(const id of['c0','c1'])$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ const n=+b.dataset.n,s=+b.dataset.s,d=n-s,p=plan(s);
+ if(S.mode==='hol'){if(n>p.buy&&dow(n)!==5){S.hol=tog(S.hol,n);S.pause=S.pause.filter(x=>x!==n)}}
+ else if(S.mode==='pause'){if(p.del.includes(d)||S.pause.includes(d))S.pause=tog(S.pause,d)}
+ else if(p.del.includes(d))S.sel=d;
+ render();document.querySelector(`#${id} [data-n="${n}"]`)?.focus()};
+$('copy').onclick=async()=>{
+ const o=$('out');o.value=text();o.hidden=false;let ok=false;
+ try{await navigator.clipboard.writeText(o.value);ok=true}catch(e){o.focus();o.select();try{ok=document.execCommand('copy')}catch(x){}}
+ $('copied').textContent=u(ok?'ok':'bad')};
+words();
+}
+</script>
+</body>
+</html>
